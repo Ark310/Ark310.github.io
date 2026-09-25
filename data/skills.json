@@ -1,0 +1,1126 @@
+{
+ "groups": [
+  {
+   "id": "support",
+   "name": "IT Support & Endpoints",
+   "icon": "🛠️",
+   "skills": [
+    {
+     "name": "Tier 1/2 Support",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Help Desk / Service Desk",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Onsite & Remote Troubleshooting",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Hardware/Software Diagnostics",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Break-Fix Support",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "macOS Support & Administration",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Windows 11",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "iOS / iPadOS",
+     "where": [
+      "apple-ts",
+      "apple-spec"
+     ]
+    },
+    {
+     "name": "Device Setup & Provisioning",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Endpoint Lifecycle & Asset Management",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Backup Restore & System Recovery",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc"
+     ]
+    },
+    {
+     "name": "Printers, POS & Peripherals",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "A/V Systems",
+     "where": [
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Remote Support Tools (TeamViewer, AnyDesk)",
+     "where": [
+      "itpc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "name": "Networking & Infrastructure",
+   "icon": "🌐",
+   "skills": [
+    {
+     "name": "TCP/IP",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "DNS / DHCP",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "VPN & Remote Access",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Wi-Fi & Ethernet",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Subnetting & VLANs",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Wireless Access Points",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "VoIP / Teams Calling",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Bluetooth",
+     "where": [
+      "apple-ts",
+      "apple-spec"
+     ]
+    },
+    {
+     "name": "Home Lab",
+     "where": []
+    },
+    {
+     "name": "Local LLM Gateways (Caddy)",
+     "where": [
+      "projects:ai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft, Cloud & Platforms",
+   "icon": "☁️",
+   "skills": [
+    {
+     "name": "Microsoft 365 (Teams, SharePoint, Outlook, Exchange Online)",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Microsoft Azure",
+     "where": []
+    },
+    {
+     "name": "Microsoft Entra ID (Azure AD)",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Active Directory",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Google Workspace",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Slack Administration",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "AWS (EC2, S3, VPC, IAM, Lambda)",
+     "where": []
+    },
+    {
+     "name": "Hyper-V & VMware",
+     "where": []
+    },
+    {
+     "name": "Linux",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Windows Server",
+     "where": [
+      "projects:systems"
+     ]
+    },
+    {
+     "name": "Dynamics 365 / CRM",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Salesforce",
+     "where": [
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Orbis CRM",
+     "where": [
+      "york-eep"
+     ]
+    },
+    {
+     "name": "SAP (ERP)",
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "identity",
+   "name": "Identity & Access",
+   "icon": "🔑",
+   "skills": [
+    {
+     "name": "Provisioning / Deprovisioning",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Role-Based Access Control",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Least Privilege",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "MFA & Authentication",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Okta",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Account Administration",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Windows DPAPI Credential Storage",
+     "where": [
+      "projects:ai",
+      "projects:automation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itsm",
+   "name": "ITSM & Service Operations",
+   "icon": "🎫",
+   "skills": [
+    {
+     "name": "JIRA / Jira Service Management",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "ServiceNow",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "SLA Management",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Incident & Service Request Management",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Ticket Triage & Prioritization",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc"
+     ]
+    },
+    {
+     "name": "Escalation Management",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Root-Cause Analysis",
+     "where": [
+      "itpc",
+      "york-eep",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "Knowledge Management",
+     "where": [
+      "itpc",
+      "york-uit",
+      "projects:ai",
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "UAT",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Change Management",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "ITIL (in progress)",
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security & Compliance",
+   "icon": "🔐",
+   "skills": [
+    {
+     "name": "MDM & Configuration Profiles",
+     "where": [
+      "apple-ts",
+      "apple-spec"
+     ]
+    },
+    {
+     "name": "Endpoint Security (patching, AV, encryption)",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc"
+     ]
+    },
+    {
+     "name": "Disk Encryption",
+     "where": [
+      "apple-ts",
+      "apple-spec"
+     ]
+    },
+    {
+     "name": "AML / Regulatory Support",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Privacy & Secure Data Handling",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "NIST CSF 2.0",
+     "where": []
+    },
+    {
+     "name": "ISO 27002",
+     "where": []
+    },
+    {
+     "name": "OWASP WSTG & CVSS",
+     "where": [
+      "projects:security"
+     ]
+    },
+    {
+     "name": "Ethical Hacking Fundamentals",
+     "where": []
+    },
+    {
+     "name": "SIEM Fundamentals",
+     "where": []
+    },
+    {
+     "name": "AODA Accessibility",
+     "where": [
+      "york-uit"
+     ]
+    },
+    {
+     "name": "PII Redaction",
+     "where": [
+      "projects:ai"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "powerplatform",
+   "name": "Power Platform & Automation",
+   "icon": "⚡",
+   "skills": [
+    {
+     "name": "Power Automate (cloud)",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Power Automate Desktop",
+     "where": [
+      "projects:automation"
+     ]
+    },
+    {
+     "name": "Power Platform (PL-900)",
+     "where": []
+    },
+    {
+     "name": "Copilot Studio",
+     "where": []
+    },
+    {
+     "name": "Teams Integrations & Alerts",
+     "where": [
+      "york-eep",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "Slack Automations & Connectors",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Excel Dashboards",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI & LLMs",
+   "icon": "🤖",
+   "skills": [
+    {
+     "name": "Claude Code",
+     "where": [
+      "itpc",
+      "projects:ai",
+      "projects:automation",
+      "projects:reporting",
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "OpenAI Codex",
+     "where": [
+      "projects:ai",
+      "projects:experimental"
+     ]
+    },
+    {
+     "name": "ChatGPT",
+     "where": [
+      "itpc",
+      "projects:automation"
+     ]
+    },
+    {
+     "name": "RAG Pipelines",
+     "where": [
+      "itpc",
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Hybrid Retrieval (BM25 + RRF)",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "CrossEncoder Reranking",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "ChromaDB",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Ollama / Local LLMs",
+     "where": [
+      "itpc",
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "QLoRA Fine-Tuning",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Prompt Engineering",
+     "where": [
+      "itpc",
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Agentic / Spec-Driven Workflows",
+     "where": [
+      "projects:ai",
+      "projects:automation",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "Claude Code Plugins & Skills",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Microsoft 365 Copilot",
+     "where": []
+    },
+    {
+     "name": "AI Enablement & Training",
+     "where": [
+      "itpc"
+     ]
+    },
+    {
+     "name": "Base44",
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "scripting",
+   "name": "Automation & Scripting",
+   "icon": "⚙️",
+   "skills": [
+    {
+     "name": "Python",
+     "where": [
+      "itpc",
+      "projects:ai",
+      "projects:automation",
+      "projects:reporting",
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "PowerShell",
+     "where": [
+      "itpc",
+      "projects:ai",
+      "projects:systems"
+     ]
+    },
+    {
+     "name": "Bash",
+     "where": []
+    },
+    {
+     "name": "Windows CMD",
+     "where": []
+    },
+    {
+     "name": "Playwright",
+     "where": [
+      "projects:automation",
+      "projects:reporting",
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Selenium",
+     "where": [
+      "projects:automation"
+     ]
+    },
+    {
+     "name": "Chrome Extensions (MV3)",
+     "where": [
+      "projects:automation"
+     ]
+    },
+    {
+     "name": "REST APIs",
+     "where": [
+      "itpc",
+      "projects:ai",
+      "projects:experimental"
+     ]
+    },
+    {
+     "name": "PyInstaller Packaging",
+     "where": [
+      "projects:automation",
+      "projects:reporting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Data & Reporting",
+   "icon": "📊",
+   "skills": [
+    {
+     "name": "SQL / T-SQL",
+     "where": [
+      "itpc",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "SQL Server",
+     "where": [
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "SQLite",
+     "where": [
+      "projects:ai",
+      "projects:systems"
+     ]
+    },
+    {
+     "name": "pandas & NumPy",
+     "where": [
+      "projects:reporting",
+      "projects:automation"
+     ]
+    },
+    {
+     "name": "openpyxl",
+     "where": [
+      "projects:automation",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "Advanced Excel",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Power BI",
+     "where": []
+    },
+    {
+     "name": "Dashboard Development",
+     "where": [
+      "itpc",
+      "york-eep",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "Matplotlib",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Data Visualization (R, MATLAB)",
+     "where": []
+    },
+    {
+     "name": "MongoDB",
+     "where": []
+    },
+    {
+     "name": "Kafka (fundamentals)",
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "dev",
+   "name": "Software Development",
+   "icon": "💻",
+   "skills": [
+    {
+     "name": "Java",
+     "where": []
+    },
+    {
+     "name": "JavaScript",
+     "where": [
+      "projects:automation",
+      "projects:web"
+     ]
+    },
+    {
+     "name": "TypeScript",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "C / C++",
+     "where": []
+    },
+    {
+     "name": "PHP",
+     "where": [
+      "projects:web"
+     ]
+    },
+    {
+     "name": "HTML & CSS",
+     "where": [
+      "projects:docs",
+      "projects:web"
+     ]
+    },
+    {
+     "name": "React",
+     "where": []
+    },
+    {
+     "name": "Next.js",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "FastAPI",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Spring & Hibernate",
+     "where": []
+    },
+    {
+     "name": "PySide6 / Qt",
+     "where": [
+      "projects:automation",
+      "projects:reporting",
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Tkinter / CustomTkinter",
+     "where": [
+      "projects:automation",
+      "projects:reporting",
+      "projects:ai"
+     ]
+    },
+    {
+     "name": ".NET",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "pytest & TDD",
+     "where": [
+      "projects:ai",
+      "projects:automation",
+      "projects:reporting",
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "Git & GitHub",
+     "where": [
+      "projects:ai",
+      "projects:automation",
+      "projects:reporting"
+     ]
+    },
+    {
+     "name": "Docker",
+     "where": []
+    },
+    {
+     "name": "VS Code",
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "name": "Project & Business Systems",
+   "icon": "📋",
+   "skills": [
+    {
+     "name": "Project Coordination",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Technology Rollouts",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Requirements Gathering",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Stakeholder & Vendor Management",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "RAID / Risk & Issue Tracking",
+     "where": [
+      "itpc",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Status Reporting",
+     "where": [
+      "itpc",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Meeting Facilitation & Minutes",
+     "where": [
+      "itpc",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Process Improvement",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "SaaS / Vendor Evaluation",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Agile",
+     "where": []
+    },
+    {
+     "name": "Microsoft Project",
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "name": "Documentation & Training",
+   "icon": "📚",
+   "skills": [
+    {
+     "name": "SOPs & Runbooks",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Knowledge-Base Articles",
+     "where": [
+      "itpc",
+      "york-uit",
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "Technical Writing",
+     "where": [
+      "york-uit",
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "End-User Training",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Presentations & Demos",
+     "where": [
+      "itpc",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Functional Specifications",
+     "where": [
+      "projects:docs"
+     ]
+    },
+    {
+     "name": "Accessible Documentation (AODA)",
+     "where": [
+      "york-uit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "professional",
+   "name": "Professional Skills",
+   "icon": "🤝",
+   "skills": [
+    {
+     "name": "Customer Service",
+     "where": [
+      "apple-ts",
+      "apple-spec"
+     ]
+    },
+    {
+     "name": "Clear Technical Communication",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Problem Solving",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Prioritization",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc"
+     ]
+    },
+    {
+     "name": "Cross-Functional Collaboration",
+     "where": [
+      "itpc",
+      "york-eep",
+      "york-uit"
+     ]
+    },
+    {
+     "name": "Ownership & Initiative",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "itpc"
+     ]
+    },
+    {
+     "name": "Coaching & Mentoring",
+     "where": [
+      "apple-ts",
+      "apple-spec",
+      "york-eep"
+     ]
+    },
+    {
+     "name": "Continuous Learning",
+     "where": []
+    }
+   ]
+  }
+ ]
+}

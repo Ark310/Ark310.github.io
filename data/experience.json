@@ -1,0 +1,191 @@
+{
+  "highlights": [
+    {"value": "1,000+", "label": "concurrent SLA-driven tickets managed"},
+    {"value": "250+", "label": "Windows & macOS users supported"},
+    {"value": "100%+", "label": "YoY program admissions growth supported"},
+    {"value": "Several → 1", "label": "staff needed after Power Automate workflows"},
+    {"value": "99.99%", "label": "demo-device fleet uptime"},
+    {"value": "🏆", "label": "Apple Applause Award"}
+  ],
+  "roles": [
+    {
+      "id": "apple-ts",
+      "company": "Apple",
+      "team": "Retail",
+      "title": "Technical Specialist",
+      "start": "2026-08",
+      "end": "Present",
+      "city": "Burlington, ON",
+      "context": "Tier 1/2 technical support for Apple hardware, software and services in a high-volume store.",
+      "themes": [
+        {"name": "Support", "bullets": [
+          "Provide Tier 1/2 frontline support for Apple hardware, macOS, iOS/iPadOS, accounts, connectivity, accessories and peripherals; perform structured diagnostics, resolve at first contact where possible, and escalate complex break-fix cases through established service workflows.",
+          "Triage and manage customer queues with rapid initial troubleshooting, separating issues that express diagnostics can resolve from those needing deeper investigation, to keep service flowing.",
+          "Set up, configure, update and restore laptops, desktops and mobile devices; support data backup/restore, software recovery, Apple ID/account access, Wi-Fi, VPN/remote access and device migration."
+        ]},
+        {"name": "Systems & Access", "bullets": [
+          "Support MDM-managed devices and endpoint security controls, including enrollment, configuration profiles, restrictions, encryption/security settings and lockdown conditions, while following privacy and security procedures.",
+          "Troubleshoot account access, MFA, software, Wi-Fi, Bluetooth, device and peripheral issues, escalating administration-level or security-sensitive changes through the right channels.",
+          "Troubleshoot and maintain internal technology, printers and devices used by the team, keeping store operations reliable."
+        ]},
+        {"name": "Documentation & Training", "bullets": [
+          "Document symptoms, diagnostic results, device and warranty status, troubleshooting performed and next steps for clean handoffs and follow-up.",
+          "Lead short team knowledge-sharing sessions on recurring technical issues, service updates and setup workflows; coach users and newer teammates on structured troubleshooting and secure device/account practices."
+        ]},
+        {"name": "Customer Experience", "bullets": [
+          "Adapt technical explanations to users with very different levels of confidence, owning complex situations through to next steps.",
+          "Maintain strong customer satisfaction and Net Promoter Score performance; **recognized with an Apple Applause Award** for performance and customer service."
+        ]}
+      ],
+      "tools": ["macOS", "iOS/iPadOS", "MDM", "Apple diagnostics", "Apple ID", "Wi-Fi/VPN", "Service workflows"],
+      "metrics": ["Apple Applause Award", "Tier 1/2"]
+    },
+    {
+      "id": "itpc",
+      "company": "Datasoft Global Technologies",
+      "team": "Fintech software services",
+      "title": "IT Project Coordinator",
+      "start": "2025-11",
+      "end": "Present",
+      "city": "Markham, ON",
+      "context": "IT support, project coordination and AI enablement for a fintech/FX software company with clients and teams across the U.S., U.K., Australia and Malaysia.",
+      "themes": [
+        {"name": "Support", "bullets": [
+          "Manage **1,000+ concurrent SLA-driven JIRA/ITSM tickets** and client/employee inquiries across calls, email and ticketing; triage by impact and urgency, resolve Windows, application, account-access, MFA, connectivity and SaaS issues, and own escalations through closure.",
+          "Provide production and business-application support in a fintech/FX environment: investigate issues with SQL, logs and structured root-cause analysis, deliver workarounds, and coordinate long-term fixes with Development, infrastructure teams and vendors.",
+          "Troubleshoot Windows endpoints, printers and peripherals using remote-support and device-management tools, keeping incident records accurate and notifying stakeholders of recurring or systemic issues."
+        ]},
+        {"name": "Systems & Access", "bullets": [
+          "Administer Microsoft 365 (SharePoint, Outlook, Teams, Exchange Online), Google Workspace, Slack and internal SaaS platforms; provision and deprovision accounts, permissions and MFA with role-based access and least privilege.",
+          "Manage the endpoint lifecycle from hardware ordering and Windows laptop/desktop configuration through software installation, delivery, asset and ownership tracking, refresh and offboarding.",
+          "Support AML, security, regulatory and client governance requirements through accurate records, confidentiality and escalation of compliance concerns."
+        ]},
+        {"name": "Automation & AI", "bullets": [
+          "Independently designed and set up **privacy-sensitive local AI infrastructure**, including RAG-based internal knowledge tools for confidential use cases; owned requirements, prototyping, testing, documentation and iteration with developers.",
+          "Lead AI enablement: identify practical use cases, build presentations and demos, mentor teams on adoption, translate operational needs into technical requirements, and secure stakeholder buy-in for AI-enabled workflows.",
+          "Build AI-, Python-, SQL-, REST- and Power Automate-based tooling plus Slack automations and connectors for reminders, reporting and repetitive tasks, reducing manual coordination across support and project work.",
+          "Research SaaS and emerging AI tools against business requirements (capabilities, integrations, data handling, security, cost) and present recommendations."
+        ]},
+        {"name": "Coordination & Delivery", "bullets": [
+          "Coordinate day-to-day delivery of fintech IT projects, technology implementations, AI initiatives, equipment deployments and training: work plans, schedules, milestones, dependencies, risks and action trackers.",
+          "Schedule and facilitate client and internal meetings; record decisions and action items, confirm owners and deadlines, and communicate progress, blockers and next steps.",
+          "Coordinate UAT, releases, deployments and post-change validation for internal systems and workflow solutions.",
+          "Lead service-improvement work by finding workflow bottlenecks and building CRM, asset-management, time-ledger, reporting and dashboard tools that make queues and priorities visible."
+        ]},
+        {"name": "Documentation & Training", "bullets": [
+          "Maintain SOPs, runbooks, knowledge-base articles, user guides, status reports and audit-ready incident and change records.",
+          "Train new team members and users on support workflows, troubleshooting, platform use and escalation procedures."
+        ]}
+      ],
+      "tools": ["JIRA / JSM", "ServiceNow", "Microsoft 365", "Google Workspace", "Slack", "SQL", "Python", "PowerShell", "Power Automate", "Claude Code", "Local LLMs / RAG", "Remote support tools"],
+      "metrics": ["1,000+ concurrent tickets", "4 regions supported"]
+    },
+    {
+      "id": "york-eep",
+      "company": "York University",
+      "team": "Educational & Employer Partnerships",
+      "title": "Business Systems Coordinator",
+      "start": "2024-11",
+      "end": "2025-11",
+      "city": "Markham, ON",
+      "context": "Business systems, CRM and IT support for a university partnerships office during a period of rapid program growth.",
+      "themes": [
+        {"name": "Support", "bullets": [
+          "Provided first-line help desk and on-site/remote support for **250+ Windows 11 and macOS users**: CRM, Microsoft 365, Google Workspace, authentication/MFA, account access, applications, printers, A/V, VPN and Wi-Fi/Ethernet, documenting incidents and escalating infrastructure issues.",
+          "Served as the go-to IT contact for employer and student events on- and off-site, setting up and troubleshooting laptops, A/V, peripherals and connectivity in real time."
+        ]},
+        {"name": "Systems & Access", "bullets": [
+          "Independently led an **end-to-end CRM rollout** (Orbis) from requirements gathering and vendor evaluation through configuration, UAT, documentation, training, launch and continuous improvement.",
+          "Led a **VoIP phone-system rollout** for student outreach: configured user access, devices and calling settings, wrote user guides and resolved routing and integration issues.",
+          "Maintained role-based access, permissions, hardware asset inventory, provisioning records and audit-ready documentation for privacy-conscious, reliable operations."
+        ]},
+        {"name": "Automation & Reporting", "bullets": [
+          "Designed Power Automate workflows for resume downloading and sorting, post-event data funneling, sheet clean-up and auto-alerting, **reducing the work from several staff members to one** and improving audit visibility.",
+          "Built an Engagement Tracker and live leadership dashboards in Excel and Power Automate, with data validation, permission controls and conversion KPIs, to support data-driven decisions.",
+          "Tracked the outreach funnel end to end and tailored messaging to students and employers, supporting **100%+ year-over-year growth in Digital Technologies program admissions**."
+        ]},
+        {"name": "Coordination & Delivery", "bullets": [
+          "Coordinated **10+ employer info sessions and campus events**: logistics, communications, secure meeting setups, and attendance and engagement analysis.",
+          "Liaised with platform vendors, IT, Admissions, leadership and employer partners to align requirements, schedules, CRM enhancements and secure file sharing.",
+          "Hosted hands-on workshops and technology demos for the Digital Technologies programs, and partnered with the university makerspace on a hands-on learning activity and printed promotional materials."
+        ]},
+        {"name": "Documentation & Training", "bullets": [
+          "Trained staff on CRM, VoIP and collaboration tools; wrote setup guides, process guides and SOPs.",
+          "Led and coached work-study students on onboarding, task delegation, secure data handling and privacy-aware communication."
+        ]}
+      ],
+      "tools": ["Orbis CRM", "Power Automate", "Excel", "Microsoft 365", "Google Workspace", "VoIP", "ServiceNow", "Jira"],
+      "metrics": ["250+ users", "100%+ YoY admissions", "several staff → 1", "10+ events"]
+    },
+    {
+      "id": "apple-spec",
+      "company": "Apple",
+      "team": "Retail",
+      "title": "Specialist",
+      "start": "2024-06",
+      "end": "2026-08",
+      "city": "Burlington, ON",
+      "context": "High-volume customer and technical support across Apple products, launches and peak periods.",
+      "themes": [
+        {"name": "Support", "bullets": [
+          "Delivered high-volume frontline support for Mac, iPhone and iPad hardware, software, accounts, connectivity, data transfers and peripherals during product launches and peak retail periods.",
+          "Provisioned and configured Mac, iPhone and iPad devices, identifying MDM enrollment states, management profiles and organizational restrictions before escalating administration-level changes.",
+          "Operated and troubleshot POS systems, printers, peripherals and transaction technology while handling complex purchases, returns and escalations."
+        ]},
+        {"name": "Systems & Devices", "bullets": [
+          "Managed in-store demo devices with device-management tools, keeping content and updates current and audit-ready and sustaining **99.99% uptime across the demo fleet**."
+        ]},
+        {"name": "Customer Experience", "bullets": [
+          "Consulted with consumers and small-business customers on technology needs, introduced AI features in product sessions, and connected qualified businesses with the Apple Business team.",
+          "Logged detailed, audit-ready service records and escalations through structured Apple workflows.",
+          "Consistently recognized for communication, teamwork, customer experience, 5-star feedback and strong Net Promoter Score."
+        ]}
+      ],
+      "tools": ["macOS", "iOS/iPadOS", "MDM", "POS", "Device management"],
+      "metrics": ["99.99% demo-fleet uptime", "5-star feedback"]
+    },
+    {
+      "id": "york-uit",
+      "company": "York University",
+      "team": "University Information Technology",
+      "title": "Special Projects Assistant",
+      "start": "2023-05",
+      "end": "2024-08",
+      "city": "North York, ON",
+      "context": "Project support for university-wide technology rollouts, training and documentation.",
+      "themes": [
+        {"name": "Support", "bullets": [
+          "Provided VPN, Wi-Fi, connectivity and remote support during a university-wide app rollout, helping maintain **99.9% service uptime** during rollout activity.",
+          "Provided on-site break-fix support for computers, projectors, networking, printers and peripherals, coordinating replacement or escalation."
+        ]},
+        {"name": "Coordination & Delivery", "bullets": [
+          "Supported university-wide SaaS rollouts involving Salesforce and ChangeScout: requirements, UAT, software deployment, issues, action items and stakeholder follow-ups across IT, project managers, vendors and business users.",
+          "Scheduled project meetings and recorded agendas, minutes, decisions, risks, owners and deadlines, escalating blockers that affected rollout progress."
+        ]},
+        {"name": "Automation & Reporting", "bullets": [
+          "Designed Power Automate workflows to standardize recurring check processes that previously needed manual review.",
+          "Built Power Automate processes for cross-departmental updates and training tracking, supporting **100% training completion** across departments."
+        ]},
+        {"name": "Documentation & Training", "bullets": [
+          "Created AODA-aligned SOPs, knowledge-base articles, step-by-step PowerPoint guides, visual training modules and Zoom walkthroughs for non-technical users.",
+          "**Recognized with a York University innovation award** for practical process improvements."
+        ]}
+      ],
+      "tools": ["Salesforce", "ChangeScout", "Power Automate", "Microsoft 365", "VPN", "Zoom"],
+      "metrics": ["99.9% uptime", "100% training completion", "innovation award"]
+    }
+  ],
+  "education": {
+    "degree": "Honours Bachelor of Arts, Information Technology",
+    "school": "York University",
+    "city": "North York, ON",
+    "graduated": "2025-08",
+    "projects": [
+      {"name": "Data Visualization in R and MATLAB", "summary": "Exploratory analysis and charting of real datasets in two analytical environments."},
+      {"name": "Dynamic Web App with MongoDB", "summary": "A full-stack web application backed by a document database."},
+      {"name": "Technical Writing ePortfolio", "summary": "A portfolio of user guides, procedures and technical documents written for non-technical readers."},
+      {"name": "Design Patterns & Object-Oriented Programming", "summary": "Applied Gang-of-Four patterns and OOP design in Java."}
+    ]
+  },
+  "beyond": ["Home lab (routers, Ethernet, wireless, network security basics)", "3D printing (Cura, Bambu Studio, Chitubox, Tinkercad)", "Arduino & ESP32 prototyping", "RFID and custom circuits", "Soldering & hardware repair"]
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdul Raqeeb Khatri · IT, Automation & AI</title>
+  <meta name="description" content="IT Support & Systems professional who automates the boring and builds with AI. Journey, 32 projects with their impact, skills and certifications.">
+  <meta property="og:title" content="Abdul Raqeeb Khatri · IT, Automation & AI">
+  <meta property="og:description" content="IT Support & Systems professional who automates the boring and builds with AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ark310.github.io/">
+  <meta name="theme-color" content="#0071e3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" role="banner">
+    <a class="brand" href="#top" aria-label="Home">Abdul<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certs">Certs</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="term-open" class="icon-btn" type="button" aria-label="Open terminal mode (~)" title="Terminal mode (~)">&gt;_</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <p class="eyebrow">Hi, I'm Abdul Raqeeb Khatri 👋</p>
+      <h1 aria-label="IT Support &amp; Systems · Automation Builder · Building with AI · Apple Certified Support Technician"><span id="typed" class="grad" aria-hidden="true">IT Support &amp; Systems</span><span class="caret" aria-hidden="true"></span></h1>
+      <p id="positioning" class="lead"></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">Explore projects</a>
+        <a class="btn" href="https://github.com/Ark310/experience" target="_blank" rel="noopener">Experience ↗</a>
+        <a class="btn" href="https://github.com/Ark310" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div id="stats" class="stats" aria-label="By the numbers"></div>
+      <p class="hint">Tip: press <kbd>~</kbd> for terminal mode.</p>
+    </section>
+
+    <section id="journey" class="section">
+      <h2>The journey</h2>
+      <p class="sub">From help desk to AI builder: roles, certifications and projects, newest first.</p>
+      <ol id="journey-list" class="timeline"></ol>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <p class="sub">Every one started as a real problem. Open a card to see why I built it and what changed.</p>
+      <div class="toolbar">
+        <div id="project-filters" class="filters" role="group" aria-label="Filter by category"></div>
+        <label class="search"><span class="sr-only">Search projects</span>
+          <input id="project-search" type="search" placeholder="Search: rag, playwright, sql…" autocomplete="off">
+        </label>
+      </div>
+      <p id="project-count" class="count" aria-live="polite"></p>
+      <div id="project-grid" class="grid"></div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills explorer</h2>
+      <p class="sub">Tap any skill to see where I actually used it.</p>
+      <div id="skill-usage" class="usage" aria-live="polite"><p class="muted">Pick a skill below.</p></div>
+      <div id="skill-groups" class="skill-groups"></div>
+    </section>
+
+    <section id="certs" class="section">
+      <h2>Certifications</h2>
+      <p class="sub">44 credentials across IT support, cloud, automation, AI and security.</p>
+      <div id="cert-grid" class="cert-grid"></div>
+      <p class="center"><button id="cert-toggle" class="btn" type="button"></button></p>
+    </section>
+
+    <section id="experience" class="section">
+      <h2>Experience</h2>
+      <p class="sub">Apple · fintech software · York University. Full version: <a href="https://github.com/Ark310/experience" target="_blank" rel="noopener">experience repo ↗</a></p>
+      <div id="exp-highlights" class="stats"></div>
+      <div id="exp-list" class="roles"></div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Let's talk</h2>
+      <p class="sub">Open to IT support, systems, automation and AI-enablement roles.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:abdulraqeebkhatri310@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/abdulraqeebkhatri" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/Ark310/portfolio" target="_blank" rel="noopener">Portfolio hub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year">2026</span> Abdul Raqeeb Khatri · Built with Claude Code · No trackers, no cookies.</p>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="dlg-title">
+    <button class="dlg-close icon-btn" type="button" aria-label="Close">✕</button>
+    <div class="dlg-body"></div>
+  </dialog>
+
+  <div id="terminal" class="terminal" hidden role="dialog" aria-label="Terminal mode">
+    <div class="term-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>abdul@ark310: ~</span>
+      <button id="term-close" class="icon-btn" type="button" aria-label="Close terminal">✕</button>
+    </div>
+    <div id="term-out" class="term-out" aria-live="polite"></div>
+    <label class="term-line"><span aria-hidden="true">$</span>
+      <span class="sr-only">Terminal command</span>
+      <input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </label>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/terminal.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
