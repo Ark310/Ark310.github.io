@@ -18,7 +18,7 @@
 GitHub READMEs are great for depth but can't be interactive. This site is the 30-second version of my portfolio:
 
 - **Journey**: roles, certifications and featured projects on one timeline, newest first.
-- **Project explorer**: 32 projects with category filters and search. Open any card to see *why I built it* and *what changed*.
+- **Project explorer**: 40 projects with category filters and search. Open any card to see *why I built it* and *what changed*.
 - **Skills explorer**: tap a skill to see which roles and projects actually used it.
 - **Certifications**: highlights or all 44, with links to the certificate files and Microsoft Learn verification.
 - **Terminal mode**: press <kbd>~</kbd> (or the `>_` button) and try `help`, `projects --ai`, `open knowledge-base-assistant`, `sudo hire-me`.

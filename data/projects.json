@@ -1,9 +1,83 @@
 [
   {
+    "repo": "clearscreen",
+    "title": "ClearScreen (pseudonym)",
+    "category": "ai",
+    "tagline": "Production screening-alert API: deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.",
+    "why": "Screening analysts were clearing the same false-positive alerts again and again: the same customer against the same listing, already cleared before with a written reason. The proof of concept showed that deterministic checks plus a tightly checked AI review could reuse those past decisions safely, so I turned it into a product that clients can call, with each client's data kept separate.",
+    "impact": [
+      "In production with clients on AWS EC2 behind Cloudflare: 9 releases (1.0.0 → 1.5.0) in 9 days,",
+      "Exact repeats and clear non-matches are decided in well under a second, with no AI. Anything",
+      "84 pytest test functions plus an end-to-end smoke test. The demo rehearsal on 1.3.0 gave 38 of 38"
+    ],
+    "metrics": [
+      "9 releases in 9 days",
+      "0 false clears in POC flow test",
+      "84 tests"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQL Server",
+      "bge-m3",
+      "Hosted LLM (configurable)",
+      "Caddy",
+      "Cloudflare",
+      "AWS EC2"
+    ],
+    "featured": true,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-11",
+      "end": "2026-11"
+    },
+    "tests": 84,
+    "commits": 32
+  },
+  {
+    "repo": "enterprise-knowledge-platform",
+    "title": "Enterprise Knowledge Platform",
+    "category": "ai",
+    "tagline": "Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).",
+    "why": "Support answers about a complex financial product were only as good as whoever happened to remember them, and the knowledge was scattered across a help site, API docs, shared folders and training recordings. Generic AI answers sounded confident even when they were wrong for a given release. I wanted a system that answers only from the sources, proves every citation, and says plainly what it could not confirm.",
+    "impact": [
+      "Built a verified offline copy of the help site that the POCs ingest: 1,743 of 1,743 articles, 0 missing in the final audit, plus 835 API reference pages captured by a scraper that is unable to send requests to the API it documents.",
+      "Shipped 23 POC releases and hotfixes in under two weeks (Oct 28 – Nov 10). The last release, v0.027, passes 162 Python tests, 74 host checks and 8 PostgreSQL integration checks with a 0-warning build. These tests cover wiring, validation and recovery; there are no live answer-accuracy numbers.",
+      "Turned the POCs into a reviewed enterprise design: support-portal integration, SSO/tenant separation, client-facing self-service and ReadMe.io publishing are designed, not built. Independent Claude and Gemini reviews of the 59-table production schema shaped it."
+    ],
+    "metrics": [
+      "23 releases",
+      "162 + 74 + 8 checks",
+      "1,743 articles verified"
+    ],
+    "stack": [
+      "C#/.NET 10",
+      "ASP.NET Core",
+      "Python",
+      "PostgreSQL",
+      "pgvector",
+      "Ollama",
+      "Codex",
+      "Playwright"
+    ],
+    "featured": true,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-10",
+      "end": "2026-11"
+    },
+    "tests": 162,
+    "commits": 36
+  },
+  {
     "repo": "knowledge-base-assistant",
     "title": "Knowledge Base Assistant",
     "category": "ai",
-    "tagline": "Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option.",
+    "tagline": "Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.",
     "why": "A support team's product knowledge was split between a Confluence help site (40+ spaces, five product lines) and years of fixes buried in support-ticket resolutions. Answering one customer question meant searching both by hand.",
     "impact": [
       "One desktop assistant answers from both the help site and past ticket resolutions, with clickable citations that are verified before they are shown.",
@@ -36,33 +110,35 @@
       "end": "2026-07"
     },
     "tests": 812,
-    "commits": 338
+    "commits": 341
   },
   {
     "repo": "blns-sanctions-screening-rag",
-    "title": "BLNS: Sanctions Screening RAG",
+    "title": "BLNS: Sanctions Screening R&D",
     "category": "ai",
-    "tagline": "Offline FLAG / REVIEW / CLEAR adjudicator for sanctions-screening alerts: deterministic OFAC-style scoring plus RAG over past analyst decisions on an 8 GB GPU.",
-    "why": "Screening engines return mostly false-positive name matches, and every one still has to be adjudicated by a compliance analyst. The data is confidential, so a cloud LLM was never an option.",
+    "tagline": "The R&D behind ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.",
+    "why": "Screening engines return mostly false-positive name matches, and every one still has to be adjudicated by a compliance analyst. The data is confidential, so the first design kept everything on one machine, and every later change had to prove itself with measured tests.",
     "impact": [
       "Turns a manual queue into an advisory pipeline that recommends FLAG, REVIEW or CLEAR with cited precedents from about 1,271 historical analyst decisions. The analyst always decides.",
-      "Runs entirely on one Windows machine with an 8 GB consumer GPU: no data leaves the box and no cloud calls are made.",
+      "The original pipeline runs entirely on one Windows machine with an 8 GB consumer GPU, with no cloud calls.",
       "Safety gates make sure a weak match is never auto-cleared and a failure on one alert never sinks a batch.",
-      "Pivoted from a QLoRA fine-tune that hallucinated audit claims to a grounded RAG + deterministic-scoring design, which scored 48/50 on the constructed evaluation set."
+      "Pivoted from a QLoRA fine-tune that hallucinated audit claims to a grounded RAG + deterministic-scoring design, which scored 48/50 on the constructed evaluation set.",
+      "Four more months of measured iterations (0.27 s/row deterministic gates, 84% leave-one-out agreement, a 6-model bake-off) became the production product ClearScreen."
     ],
     "metrics": [
       "48/50 on eval set",
-      "~2× faster fast path",
-      "368 tests",
-      "0 cloud calls"
+      "0.27 s/row gates",
+      "715 tests",
+      "→ ClearScreen"
     ],
     "stack": [
       "Python",
-      "Ollama",
-      "ChromaDB",
       "FastAPI",
-      ".NET 8",
-      "Jaro-Winkler"
+      "Ollama",
+      "Groq",
+      "ChromaDB",
+      "SQLite",
+      "rapidfuzz"
     ],
     "featured": true,
     "fork": false,
@@ -70,10 +146,10 @@
     "external": false,
     "dates": {
       "start": "2026-07",
-      "end": "2026-09"
+      "end": "2026-10"
     },
-    "tests": 368,
-    "commits": 92
+    "tests": 715,
+    "commits": 168
   },
   {
     "repo": "local-llm-setup",
@@ -395,6 +471,107 @@
     "commits": 28
   },
   {
+    "repo": "blns-api-bridge",
+    "title": "BLNS API Bridge",
+    "category": "ai",
+    "tagline": ".NET 8 / IIS reverse proxy that exposed the localhost-only screening engine through a route allow-list and constant-time key check.",
+    "why": "A screening engine that runs a local LLM on personal data should never listen on the network itself, yet other machines still had to call it. The machine already ran IIS, so the smallest safe answer was a thin .NET front door that forwards only named routes to the engine on loopback.",
+    "impact": [
+      "Kept the Python/LLM engine bound to `127.0.0.1` for its whole life (July to October 2026), with every reachable route listed explicitly in 111 lines of C#.",
+      "Carried the engine through 16 redeploys between 28 Sep and 5 Oct as the gate pipelines and the six-model bake-off were added, with a backup of the deployed build before each one.",
+      "Its limits (manual route edits, an optional key) shaped the product's replacement: Caddy behind Cloudflare with mandatory per-client API keys in ClearScreen."
+    ],
+    "metrics": [
+      ".NET 8 · IIS",
+      "16 redeploys",
+      "26 allow-listed routes"
+    ],
+    "stack": [
+      "C#",
+      ".NET 8",
+      "ASP.NET Core",
+      "IIS"
+    ],
+    "featured": false,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-07",
+      "end": "2026-10"
+    },
+    "tests": null,
+    "commits": 14
+  },
+  {
+    "repo": "onboarding-forms-mas",
+    "title": "FormsHub MAS (pseudonym)",
+    "category": "ai",
+    "tagline": "Multi-agent support assistant: docs-first answers, then a bounded read-only ticket search with layered PII redaction before any model sees the text.",
+    "why": "Support answers for the product were split between the documentation site and years of old tickets in the support portal, and finding them by hand was slow. Old tickets also contain customer names and contact details that must never be pasted into an AI chat. I wanted one question box that checks the docs first, then the ticket history, and only shows ticket evidence after the personal data has been removed.",
+    "impact": [
+      "Replaced two manual searches with one automatic pipeline: docs first, then a bounded read-only ticket search capped at 30 tickets, 6 queries and 12 images",
+      "Final release passes 212 automated checks: 77 workflow, 16 KB contract, 98 privacy, 16 ReadMe and 5 browser readiness",
+      "One recorded live run reviewed 30 tickets, 178 text items and 12 images in about 520 seconds, without any write access to the portal"
+    ],
+    "metrics": [
+      "9 releases in 8 days",
+      "212 checks",
+      "4 live agent roles"
+    ],
+    "stack": [
+      "C#/.NET 10",
+      "ASP.NET Core",
+      "MCP",
+      "Playwright",
+      "Codex CLI",
+      "ReadMe API"
+    ],
+    "featured": false,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-10",
+      "end": "2026-10"
+    },
+    "tests": 212,
+    "commits": 17
+  },
+  {
+    "repo": "video-transcriber",
+    "title": "Video Transcriber",
+    "category": "ai",
+    "tagline": "Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.",
+    "why": "Training and walkthrough recordings needed accurate subtitles, but cloud transcription sends recordings off the machine and still makes mistakes. Plain local Whisper was close, but now and then it hallucinated looping or invented lines. I wanted a tool that keeps everything local and catches those spans by itself.",
+    "impact": [
+      "Word accuracy against the Teams transcript of a 13-minute walkthrough went from 92.5 to 95.5 after the repair step, and WER from 7.5% to 4.5%.",
+      "Repairing the hallucinated span cut extra (inserted) words from 79 to 19.",
+      "Runs fully on a local 8 GB GPU (Whisper and pyannote take turns on the card). Only `<video>.srt` is ever written next to a video, and 12 unit tests cover the repair and speaker logic."
+    ],
+    "metrics": [
+      "95.5 word accuracy vs Teams",
+      "WER 7.5% → 4.5%"
+    ],
+    "stack": [
+      "Python",
+      "faster-whisper",
+      "pyannote",
+      "PyTorch CUDA",
+      "Tkinter"
+    ],
+    "featured": false,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-10",
+      "end": "2026-10"
+    },
+    "tests": 12,
+    "commits": 8
+  },
+  {
     "repo": "report-downloader",
     "title": "Report Downloader",
     "category": "automation",
@@ -427,7 +604,7 @@
       "end": "2026-09"
     },
     "tests": 266,
-    "commits": 104
+    "commits": 107
   },
   {
     "repo": "incident-report-scraper",
@@ -461,7 +638,7 @@
       "end": "2026-07"
     },
     "tests": 204,
-    "commits": 57
+    "commits": 59
   },
   {
     "repo": "portal-account-deactivator",
@@ -656,6 +833,106 @@
     "commits": 5
   },
   {
+    "repo": "readai-meeting-downloader",
+    "title": "Read AI Meeting Downloader",
+    "category": "automation",
+    "tagline": "Bulk exporter for Read AI meetings (recordings, reports, transcripts) into per-client folders, with self-implemented OAuth 2.1 + PKCE.",
+    "why": "The meeting-notes service had no practical bulk export, so archiving client meetings meant opening and downloading each one by hand. The recordings it served also couldn't be seeked in desktop players. I wanted a one-pass archive, sorted by client, that never stores credentials in plain text.",
+    "impact": [
+      "Bulk export in one pass: each meeting becomes a recording, a Markdown report and a transcript, filed in a per-client folder with a CSV index",
+      "Recordings made seekable with a lossless ffmpeg remux, at about 1 second per hour of video, with no re-encoding",
+      "No third-party dependencies, credentials encrypted with Windows DPAPI, and 14 offline unit tests passing"
+    ],
+    "metrics": [
+      "0 dependencies",
+      "14 tests",
+      "OAuth 2.1 + PKCE"
+    ],
+    "stack": [
+      "Python",
+      "Tkinter",
+      "DPAPI",
+      "ffmpeg"
+    ],
+    "featured": false,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-10",
+      "end": "2026-10"
+    },
+    "tests": 14,
+    "commits": 5
+  },
+  {
+    "repo": "youtube-video-downloader",
+    "title": "YouTube Video Downloader",
+    "category": "automation",
+    "tagline": "One-window playlist and video downloader over yt-dlp, with quality presets and pause/resume.",
+    "why": "A knowledge-base proof of concept needed a local corpus of public product and training videos. Downloading playlists one video at a time from the command line was slow and unfriendly. So I built a one-window app: paste a playlist link and walk away.",
+    "impact": [
+      "Collected the video corpus for the knowledge-base POC, ready for local transcription with video-transcriber.",
+      "Flat extraction turns a whole playlist into one queue row per video in seconds, and those videos then download one by one with pause, resume and stop.",
+      "5 quality presets (up to best available, or MP3) and cookies from 4 browsers, in a single Python file. ffmpeg needs no setup."
+    ],
+    "metrics": [
+      "single file",
+      "playlist → queue"
+    ],
+    "stack": [
+      "Python",
+      "yt-dlp",
+      "ffmpeg",
+      "Tkinter"
+    ],
+    "featured": false,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-10",
+      "end": "2026-10"
+    },
+    "tests": 2,
+    "commits": 3
+  },
+  {
+    "repo": "reporting-tools-suite",
+    "title": "Reporting Tools Suite",
+    "category": "reporting",
+    "tagline": "Four reporting tools in one desktop app, with a shared 2FA session broker and a Nuitka + Inno Setup installer.",
+    "why": "A support team ran four separate reporting tools against two internal portals, each with its own window, sign-in and credential store. Once the support portal required a 30-second authenticator code, a morning of reporting meant typing codes again and again. I wanted one app with one sign-in per launch, without changing how any report is calculated.",
+    "impact": [
+      "Four desktop tools merged into one window with a single shared sign-in. The live smoke test showed exactly one 2FA prompt per session across all four apps.",
+      "Every metric preserved: each app's original tests run in the merged tree (1,613 passing on day one), and a golden-output harness compares the suite's copies against the originals.",
+      "Shipped as a natively compiled Nuitka build with a per-user installer that needs no admin rights. Passwords live only in Windows Credential Manager."
+    ],
+    "metrics": [
+      "4 apps → 1",
+      "1 sign-in per launch",
+      "62 commits in 15 days"
+    ],
+    "stack": [
+      "Python",
+      "PySide6",
+      "Playwright",
+      "keyring",
+      "Nuitka",
+      "Inno Setup"
+    ],
+    "featured": true,
+    "fork": false,
+    "upstream": null,
+    "external": false,
+    "dates": {
+      "start": "2026-10",
+      "end": "2026-10"
+    },
+    "tests": 2427,
+    "commits": 65
+  },
+  {
     "repo": "weekly-time-reports",
     "title": "Weekly Time Reports",
     "category": "reporting",
@@ -687,8 +964,8 @@
       "start": "2026-07",
       "end": "2026-09"
     },
-    "tests": 783,
-    "commits": 144
+    "tests": 811,
+    "commits": 147
   },
   {
     "repo": "resource-matrix",
@@ -720,7 +997,7 @@
       "end": "2026-09"
     },
     "tests": 510,
-    "commits": 17
+    "commits": 20
   },
   {
     "repo": "support-portal-dashboard-widgets",
@@ -940,7 +1217,7 @@
     "repo": "web-app-security-assessment",
     "title": "Web App Security Assessment",
     "category": "security",
-    "tagline": "OWASP WSTG-aligned methodology and templates from an authorized staging assessment.",
+    "tagline": "OWASP WSTG-aligned methodology and templates from an authorized staging assessment and its October follow-up.",
     "why": "Support teams often inherit a customer-facing portal with no security baseline, and a one-off pentest doesn't leave a repeatable process behind.",
     "impact": [
       "Turns one assessment into a reusable kit: rules of engagement, checklist, severity model and report template.",
@@ -962,10 +1239,10 @@
     "external": false,
     "dates": {
       "start": "2026-09",
-      "end": "2026-09"
+      "end": "2026-10"
     },
     "tests": null,
-    "commits": 4
+    "commits": 7
   },
   {
     "repo": "monthly-reports-automation",
