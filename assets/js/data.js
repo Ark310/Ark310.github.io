@@ -4,8 +4,8 @@ window.SHOWCASE = {
    "repo": "clearscreen",
    "title": "ClearScreen (pseudonym)",
    "category": "ai",
-   "tagline": "Production screening-alert API: deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.",
-   "why": "Screening analysts were clearing the same false-positive alerts again and again: the same customer against the same listing, already cleared before with a written reason. The proof of concept showed that deterministic checks plus a tightly checked AI review could reuse those past decisions safely, so I turned it into a product that clients can call, with each client's data kept separate.",
+   "tagline": "The production-ready version of my BLNS sanctions-screening RAG R&D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.",
+   "why": "Screening analysts were clearing the same false-positive alerts again and again: the same customer against the same listing, already cleared before with a written reason. My BLNS RAG R&D showed that deterministic checks plus a tightly checked AI review could reuse those past decisions safely, so I turned it into a product that clients can call, with each client's data kept separate.",
    "impact": [
     "In production with clients on AWS EC2 behind Cloudflare: 9 releases (1.0.0 → 1.5.0) in 9 days, installed with one click on Windows Server.",
     "Exact repeats and clear non-matches are decided in well under a second, with no AI. Anything uncertain goes to a human (REVIEW), never to an automatic clear.",
@@ -27,7 +27,6 @@ window.SHOWCASE = {
     "AWS EC2",
     "AWS"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -44,7 +43,7 @@ window.SHOWCASE = {
    ],
    "cards": {
     "hub": {
-     "tagline": "Production screening-alert API: deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python.",
+     "tagline": "The production-ready version of my BLNS sanctions-screening RAG R&D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python.",
      "highlight": "In production with clients: repeat and clear non-match alerts are cleared automatically and everything uncertain goes to an analyst. 9 releases in 9 days.",
      "stack": [
       "Python",
@@ -67,6 +66,22 @@ window.SHOWCASE = {
       "Cloudflare"
      ]
     }
+   },
+   "hubFeature": {
+    "subtitle": "production screening-alert API",
+    "body": "The production-ready version of my [BLNS sanctions-screening RAG R&D](https://github.com/Ark310/blns-sanctions-screening-rag). An official product, **in production with clients**, that auto-clears repeat and clearly non-matching sanctions-screening alerts and has an AI, **fact-checked by Python**, decide whether an analyst's earlier whitelisting reason still holds. Everything uncertain goes to a human. It is a multi-client FastAPI + SQL Server service on **AWS EC2 behind Cloudflare**, with a one-click hardened Windows installer (hash-pinned dependencies, DPAPI-encrypted secrets, only port 443 open), an Admin app, four guides and **9 releases in 9 days**. *ClearScreen is a pseudonym; the product's real name is withheld for confidentiality.*",
+    "highlight": "Repeat and clear non-match alerts are cleared automatically with a full reason trail, so analysts only review what is genuinely uncertain.",
+    "stack": [
+     "Python",
+     "FastAPI",
+     "SQL Server",
+     "bge-m3",
+     "configurable hosted LLM",
+     "Caddy",
+     "Cloudflare",
+     "AWS EC2",
+     "PowerShell installer"
+    ]
    }
   },
   {
@@ -95,7 +110,6 @@ window.SHOWCASE = {
     "Codex",
     "Playwright"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -133,6 +147,21 @@ window.SHOWCASE = {
       "Codex"
      ]
     }
+   },
+   "hubFeature": {
+    "subtitle": "evidence-checked product knowledge",
+    "body": "The enterprise evolution of the Knowledge Base Assistant. A verified KB-site and API-docs scraper feeds **two local AI POCs**: documentation **gap analysis** over training recordings, and **cited Q&A** where an Assistant answers and an **independent Verifier** checks every claim against byte-exact excerpts. It runs on .NET 10 + Python with **PostgreSQL/pgvector** (halfvec HNSW + rerank + keyword + stemming), Ollama embeddings and sandboxed Codex agents, through 20+ versioned releases in two weeks. The repo also carries the design for the **API-first enterprise platform**: support-portal integration, SSO, client- and internal-facing audiences, tenant separation and ReadMe.io publishing (designed, not yet built).",
+    "highlight": "Answers are only published when every claim is backed by a cited excerpt, which is the bar for putting AI in front of clients.",
+    "stack": [
+     "C#/.NET 10",
+     "ASP.NET Core",
+     "Python",
+     "PostgreSQL + pgvector",
+     "Ollama",
+     "Codex",
+     "Playwright",
+     "162 Python tests per release"
+    ]
    }
   },
   {
@@ -163,7 +192,6 @@ window.SHOWCASE = {
     "Claude",
     "Ollama"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -185,13 +213,29 @@ window.SHOWCASE = {
     "profile": {
      "tagline": "Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option."
     }
+   },
+   "hubFeature": {
+    "subtitle": "Scrape → Index → Chat, fully local",
+    "body": "A Confluence and support-ticket scraper feeding a **hybrid-RAG desktop assistant**: ChromaDB vector search + BM25 with reciprocal-rank fusion, CrossEncoder reranking, **verified clickable citations**, PII-redacted ticket context, and a choice of Claude, ChatGPT or an **on-prem Ollama model** running on a local GPU. It grew over about 360 commits, from a scraper to v3 \"KB Guru\", including a measured retrieval overhaul (recall@8 0.816 → 0.920).",
+    "highlight": "One assistant now answers from both the help site and years of ticket resolutions that used to be searched by hand.",
+    "stack": [
+     "Python",
+     "Playwright",
+     "ChromaDB",
+     "BM25/RRF",
+     "CrossEncoder",
+     "PySide6",
+     "Claude",
+     "Ollama",
+     "pytest (812 tests)"
+    ]
    }
   },
   {
    "repo": "blns-sanctions-screening-rag",
    "title": "BLNS: Sanctions Screening R&D",
    "category": "ai",
-   "tagline": "The R&D behind ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.",
+   "tagline": "The RAG R&D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.",
    "why": "Screening engines return mostly false-positive name matches, and every one still has to be adjudicated by a compliance analyst. The data is confidential, so the first design kept everything on one machine, and every later change had to prove itself with measured tests.",
    "impact": [
     "Turns a manual queue into an advisory pipeline that recommends FLAG, REVIEW or CLEAR with cited precedents from about 1,271 historical analyst decisions. The analyst always decides.",
@@ -216,7 +260,6 @@ window.SHOWCASE = {
     "rapidfuzz",
     ".NET 8"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -233,7 +276,7 @@ window.SHOWCASE = {
    ],
    "cards": {
     "hub": {
-     "highlight": "Four months of measured experiments (0.27 s/row gates, 84% leave-one-out agreement, a 6-model bake-off) that became a production product.",
+     "highlight": "Four months of measured experiments (0.27 s/row gates, 84% leave-one-out agreement, a 6-model bake-off) that became ClearScreen, its production-ready version.",
      "stack": [
       "Python",
       "FastAPI",
@@ -243,9 +286,9 @@ window.SHOWCASE = {
      ]
     },
     "profile": {
-     "note": "the research behind ClearScreen",
+     "note": "the RAG R&D that became ClearScreen",
      "tagline": "fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.",
-     "highlight": "Four months of measured experiments (0.27 s/row gates, 84% leave-one-out agreement, a 6-model bake-off) that became a production product.",
+     "highlight": "Four months of measured experiments (0.27 s/row gates, 84% leave-one-out agreement, a 6-model bake-off) that became ClearScreen, its production-ready version.",
      "stack": [
       "Python",
       "Ollama",
@@ -254,6 +297,20 @@ window.SHOWCASE = {
       ".NET 8"
      ]
     }
+   },
+   "hubFeature": {
+    "subtitle": "fine-tune → RAG → fact-checked AI review, measured at every step",
+    "body": "An offline assistant that adjudicates sanctions-screening alerts and recommends **FLAG / REVIEW / CLEAR** with deterministic evidence, cited analyst precedents and a confidence score. The analyst always decides. It began as a **QLoRA fine-tuning prototype** (Qwen 2.5 3B/7B → GGUF → Ollama); after evaluation it was **re-architected as RAG** over past decisions, with OFAC-style Jaro-Winkler name scoring done in code. Then came four months of measured iterations: deterministic gates (0.27 s/row with no LLM errors), reuse of the team's past decisions (84% leave-one-out agreement), a 6-model bake-off and a whitelist-driven AI review. That work became **[ClearScreen](https://github.com/Ark310/clearscreen)**, its production-ready version. The [journey](https://github.com/Ark310/blns-sanctions-screening-rag/blob/main/docs/JOURNEY.md) is documented step by step.",
+    "highlight": "Each design decision in the product is backed by a measured experiment here.",
+    "stack": [
+     "Python",
+     "Ollama (qwen3:8b, bge-m3)",
+     "ChromaDB",
+     "FastAPI",
+     ".NET 8",
+     "RTX 5060 Ti 8 GB",
+     "pytest (715 passing)"
+    ]
    }
   },
   {
@@ -278,7 +335,6 @@ window.SHOWCASE = {
     "ASP.NET Core",
     "IIS"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -328,7 +384,6 @@ window.SHOWCASE = {
     "Codex CLI",
     "ReadMe API"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -377,7 +432,6 @@ window.SHOWCASE = {
     "PyTorch CUDA",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -426,7 +480,6 @@ window.SHOWCASE = {
     "Caddy",
     "Windows"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -463,7 +516,6 @@ window.SHOWCASE = {
     "python-docx",
     "pytest"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -501,7 +553,6 @@ window.SHOWCASE = {
     "watchdog",
     "SQLite"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -515,7 +566,20 @@ window.SHOWCASE = {
     "knowledge-base-assistant",
     "blns-sanctions-screening-rag",
     "local-llm-setup"
-   ]
+   ],
+   "hubFeature": {
+    "subtitle": "every Claude Code session on one screen",
+    "body": "A local desktop dashboard that reads Claude Code's own session files under `~/.claude/` and shows every session and subagent in a tabbed UI: **live token usage summed from the JSONL transcripts (never estimated)**, the model each one runs on, and daily charts with a per-session breakdown. Sessions can be **killed, renamed or deleted in one click**. It needs **no network access and no API key**, and was built in about five hours across 32 commits.",
+    "highlight": "One screen shows what is still running, on which model, and where the tokens are going.",
+    "stack": [
+     "Python",
+     "CustomTkinter",
+     "Matplotlib",
+     "watchdog",
+     "SQLite",
+     "pytest (30 tests)"
+    ]
+   }
   },
   {
    "repo": "claude-session-tracker",
@@ -540,7 +604,6 @@ window.SHOWCASE = {
     "Tailwind CSS",
     "Vitest"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": true,
@@ -570,7 +633,6 @@ window.SHOWCASE = {
     "Python",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -606,7 +668,6 @@ window.SHOWCASE = {
     "Markdown",
     "Codex"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -640,7 +701,6 @@ window.SHOWCASE = {
    "stack": [
     "PowerShell"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -678,7 +738,6 @@ window.SHOWCASE = {
     "pystray",
     "pytest"
    ],
-   "featured": false,
    "fork": true,
    "upstream": "jens-duttke/usage-monitor-for-claude",
    "external": false,
@@ -715,7 +774,6 @@ window.SHOWCASE = {
     "pystray",
     "cx_Freeze"
    ],
-   "featured": false,
    "fork": true,
    "upstream": "jens-duttke/usage-monitor-for-claude",
    "external": false,
@@ -752,7 +810,6 @@ window.SHOWCASE = {
     "xterm.js",
     "CodeMirror"
    ],
-   "featured": false,
    "fork": true,
    "upstream": "sreyas-endor/observatory",
    "external": true,
@@ -787,7 +844,6 @@ window.SHOWCASE = {
     "openpyxl",
     "PyInstaller"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -826,7 +882,6 @@ window.SHOWCASE = {
     "openpyxl",
     "VADER"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -864,7 +919,6 @@ window.SHOWCASE = {
     "Playwright",
     "keyring"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -902,7 +956,6 @@ window.SHOWCASE = {
     "Playwright",
     "keyring"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -939,7 +992,6 @@ window.SHOWCASE = {
     "openpyxl",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -977,7 +1029,6 @@ window.SHOWCASE = {
     "pandas",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1011,7 +1062,6 @@ window.SHOWCASE = {
     "Chrome MV3",
     "JavaScript"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1049,7 +1099,6 @@ window.SHOWCASE = {
     "DPAPI",
     "ffmpeg"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1092,7 +1141,6 @@ window.SHOWCASE = {
     "ffmpeg",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1134,7 +1182,6 @@ window.SHOWCASE = {
     "pandas",
     "Power Automate Desktop"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1174,7 +1221,6 @@ window.SHOWCASE = {
     "Nuitka",
     "Inno Setup"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1211,6 +1257,20 @@ window.SHOWCASE = {
       "Inno Setup"
      ]
     }
+   },
+   "hubFeature": {
+    "subtitle": "four tools, one desktop app",
+    "body": "Merges the report downloader, weekly time ledger, incident scraper and resource matrix into **one PySide6 app** with a shared 2FA session broker (one sign-in per launch), keyring-backed settings, **golden-output tests** proving each tool calculates exactly as before, layered anti-tamper, and a **Nuitka-compiled build with an Inno Setup installer**.",
+    "highlight": "Four separate tools, logins and installs became one app with one sign-in.",
+    "stack": [
+     "Python",
+     "PySide6",
+     "Playwright",
+     "keyring",
+     "Nuitka",
+     "Inno Setup",
+     "pytest (2,400+ passing)"
+    ]
    }
   },
   {
@@ -1237,7 +1297,6 @@ window.SHOWCASE = {
     "openpyxl",
     "Outlook"
    ],
-   "featured": true,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1251,7 +1310,20 @@ window.SHOWCASE = {
     "resource-matrix",
     "support-portal-dashboard-widgets",
     "weekly-ticket-status-reporter"
-   ]
+   ],
+   "hubFeature": {
+    "subtitle": "a weekly timesheet workbook, rebuilt as an app",
+    "body": "A PySide6 desktop app that replaced a hand-maintained weekly timesheet workbook. A Playwright session pulls the time ledger, leave and holidays from the support portal, computes **availability-aware hours**, and produces **Excel, PDF and a scheduled Outlook email** in one click. An audit of the old workbooks found five arithmetic defects; before cut-over the app **matched the legacy workbook 48 of 48**, and every deviation is logged instead of silently copied. 11 tagged releases in 31 days.",
+    "highlight": "A report built by hand every week became a one-click run, with the old workbook's defects found and logged instead of copied.",
+    "stack": [
+     "Python",
+     "PySide6",
+     "Playwright",
+     "openpyxl",
+     "Outlook",
+     "pytest (811 tests)"
+    ]
+   }
   },
   {
    "repo": "resource-matrix",
@@ -1274,7 +1346,6 @@ window.SHOWCASE = {
     "Playwright",
     "T-SQL"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1309,7 +1380,6 @@ window.SHOWCASE = {
     "T-SQL",
     "SQL Server"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1345,7 +1415,6 @@ window.SHOWCASE = {
     "openpyxl",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1380,7 +1449,6 @@ window.SHOWCASE = {
     "Python",
     "Playwright"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1415,7 +1483,6 @@ window.SHOWCASE = {
     "Tkinter",
     "Power Automate"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1452,7 +1519,6 @@ window.SHOWCASE = {
     "YAML",
     "rdme"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1485,7 +1551,6 @@ window.SHOWCASE = {
     "HTML",
     "CSS"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1519,7 +1584,6 @@ window.SHOWCASE = {
     "Python",
     "SQLite"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1550,7 +1614,6 @@ window.SHOWCASE = {
     "CVSS",
     "OWASP ZAP"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1580,7 +1643,6 @@ window.SHOWCASE = {
     "requests",
     "Tkinter"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": false,
@@ -1611,7 +1673,6 @@ window.SHOWCASE = {
     "JavaScript",
     "CSS"
    ],
-   "featured": false,
    "fork": false,
    "upstream": null,
    "external": true,
@@ -2897,8 +2958,8 @@ window.SHOWCASE = {
      {
       "name": "Automation & AI",
       "bullets": [
-       "Independently designed and set up **privacy-sensitive local AI infrastructure**, including RAG-based internal knowledge tools for confidential use cases; owned requirements, prototyping, testing, documentation and iteration with developers.",
-       "Built and shipped a **production, client-facing API** with deterministic checks and a fact-checked AI review step, deployed on **AWS EC2 (Windows Server) behind Cloudflare** with a hardened one-click installer and an admin app.",
+       "Took a privacy-sensitive **local RAG prototype** through measured R&D to a **production, client-facing API** with deterministic checks and a fact-checked AI review step, deployed on **AWS EC2 (Windows Server) behind Cloudflare** with a hardened one-click installer and an admin app.",
+       "Independently designed and set up **privacy-sensitive local AI infrastructure** and RAG-based internal knowledge tools for confidential use cases; owned requirements, prototyping, testing, documentation and iteration with developers.",
        "Lead AI enablement: identify practical use cases, build presentations and demos, mentor teams on adoption, translate operational needs into technical requirements, and secure stakeholder buy-in for AI-enabled workflows.",
        "Build AI-, Python-, SQL-, REST- and Power Automate-based tooling plus Slack automations and connectors for reminders, reporting and repetitive tasks, reducing manual coordination across support and project work.",
        "Research SaaS and emerging AI tools against business requirements (capabilities, integrations, data handling, security, cost) and present recommendations."

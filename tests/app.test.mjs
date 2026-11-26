@@ -34,3 +34,8 @@ test('tilde is ignored while a modal dialog is open', () =>
   assert.equal(shouldToggleTerminal({ key: '~', target: { tagName: 'BUTTON' } }, { dialogOpen: true }), false));
 test('tilde still toggles when no dialog is open', () =>
   assert.equal(shouldToggleTerminal({ key: '~', target: { tagName: 'BUTTON' } }, { dialogOpen: false }), true));
+test('showcaseProjects follows profile.profileFeatured order, ignoring unknown repos', () => {
+  const { showcaseProjects } = globalThis.Showcase;
+  assert.deepEqual(showcaseProjects({ projects: P, profile: { profileFeatured: ['b', 'ghost', 'a'] } }).map(p => p.repo), ['b', 'a']);
+  assert.deepEqual(showcaseProjects({ projects: P, profile: {} }), []);
+});

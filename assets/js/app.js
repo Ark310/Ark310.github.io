@@ -58,7 +58,13 @@ function monthLabel(ym) {
   return new Date(y, m - 1, 1).toLocaleString('en', { month: 'short', year: 'numeric' });
 }
 
-Object.assign(NS, { filterProjects, shouldToggleTerminal, skillUsage, inlineParts, monthLabel, roundDown, kids, CATEGORY_LABELS });
+// The profile's featured projects, in order (the profile, hub and this timeline share one list).
+function showcaseProjects(d) {
+  const by = new Map(d.projects.map(p => [p.repo, p]));
+  return ((d.profile || {}).profileFeatured || []).map(r => by.get(r)).filter(Boolean);
+}
+
+Object.assign(NS, { showcaseProjects, filterProjects, shouldToggleTerminal, skillUsage, inlineParts, monthLabel, roundDown, kids, CATEGORY_LABELS });
 
 // ---------- DOM ----------
 
@@ -112,7 +118,7 @@ function renderJourney(d) {
   for (const r of d.experience.roles) items.push({ date: r.start, kind: 'role', title: `${r.title} · ${r.company}`, sub: `${monthLabel(r.start)} – ${monthLabel(r.end)} · ${r.city}`, body: r.context });
   for (const c of d.certs.filter(c => c.date)) items.push({ date: c.date.slice(0, 7), kind: 'cert', title: c.name, sub: `${c.issuer} · ${monthLabel(c.date.slice(0, 7))}` });
   items.push({ date: d.experience.education.graduated, kind: 'edu', title: `${d.experience.education.degree}`, sub: `${d.experience.education.school} · ${monthLabel(d.experience.education.graduated)}` });
-  for (const p of d.projects.filter(p => p.featured)) items.push({ date: p.dates.start, kind: 'project', title: p.title, sub: `Project · ${monthLabel(p.dates.start)}`, body: p.tagline, repo: p.repo });
+  for (const p of showcaseProjects(d)) items.push({ date: p.dates.start, kind: 'project', title: p.title, sub: `Project · ${monthLabel(p.dates.start)}`, body: p.tagline, repo: p.repo });
   items.sort((a, b) => b.date.localeCompare(a.date));
   const icon = { role: '💼', cert: '📜', edu: '🎓', project: '🚀' };
   document.getElementById('journey-list').replaceChildren(...items.map(it =>
