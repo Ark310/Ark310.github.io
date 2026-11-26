@@ -614,6 +614,36 @@
      ]
     },
     {
+     "name": "pgvector / HNSW",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Multi-Agent Systems",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "MCP",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "LLM Answer Verification",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
+     "name": "Whisper / pyannote",
+     "where": [
+      "projects:ai"
+     ]
+    },
+    {
      "name": "QLoRA Fine-Tuning",
      "where": [
       "projects:ai"
@@ -740,6 +770,12 @@
      "name": "SQL Server",
      "where": [
       "projects:reporting"
+     ]
+    },
+    {
+     "name": "PostgreSQL",
+     "where": [
+      "projects:ai"
      ]
     },
     {
@@ -878,7 +914,7 @@
      ]
     },
     {
-     "name": ".NET",
+     "name": "C# / .NET / ASP.NET Core",
      "where": [
       "projects:ai"
      ]

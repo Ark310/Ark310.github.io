@@ -7,9 +7,9 @@ window.SHOWCASE = {
    "tagline": "Production screening-alert API: deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.",
    "why": "Screening analysts were clearing the same false-positive alerts again and again: the same customer against the same listing, already cleared before with a written reason. The proof of concept showed that deterministic checks plus a tightly checked AI review could reuse those past decisions safely, so I turned it into a product that clients can call, with each client's data kept separate.",
    "impact": [
-    "In production with clients on AWS EC2 behind Cloudflare: 9 releases (1.0.0 → 1.5.0) in 9 days,",
-    "Exact repeats and clear non-matches are decided in well under a second, with no AI. Anything",
-    "84 pytest test functions plus an end-to-end smoke test. The demo rehearsal on 1.3.0 gave 38 of 38"
+    "In production with clients on AWS EC2 behind Cloudflare: 9 releases (1.0.0 → 1.5.0) in 9 days, installed with one click on Windows Server.",
+    "Exact repeats and clear non-matches are decided in well under a second, with no AI. Anything uncertain goes to a human (REVIEW), never to an automatic clear.",
+    "84 pytest test functions plus an end-to-end smoke test. The demo rehearsal on 1.3.0 gave 38 of 38 expected results for the deterministic groups and the security checks. The POC flow it grew from got 26 of 26 decisions right, with 0 false clears, against 19,992 whitelisted records."
    ],
    "metrics": [
     "9 releases in 9 days",
@@ -24,7 +24,8 @@ window.SHOWCASE = {
     "Hosted LLM (configurable)",
     "Caddy",
     "Cloudflare",
-    "AWS EC2"
+    "AWS EC2",
+    "AWS"
    ],
    "featured": true,
    "fork": false,
@@ -35,7 +36,38 @@ window.SHOWCASE = {
     "end": "2026-11"
    },
    "tests": 84,
-   "commits": 32
+   "commits": 32,
+   "related": [
+    "blns-sanctions-screening-rag",
+    "blns-api-bridge",
+    "local-llm-setup"
+   ],
+   "cards": {
+    "hub": {
+     "tagline": "Production screening-alert API: deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python.",
+     "highlight": "In production with clients: repeat and clear non-match alerts are cleared automatically and everything uncertain goes to an analyst. 9 releases in 9 days.",
+     "stack": [
+      "Python",
+      "FastAPI",
+      "SQL Server",
+      "AWS",
+      "Cloudflare"
+     ],
+     "note": "pseudonym"
+    },
+    "profile": {
+     "title": "ClearScreen",
+     "note": "pseudonym",
+     "highlight": "In production with clients: repeat and clear non-match alerts are cleared automatically and everything uncertain goes to an analyst. 9 releases in 9 days.",
+     "stack": [
+      "Python",
+      "FastAPI",
+      "SQL Server",
+      "AWS",
+      "Cloudflare"
+     ]
+    }
+   }
   },
   {
    "repo": "enterprise-knowledge-platform",
@@ -46,7 +78,7 @@ window.SHOWCASE = {
    "impact": [
     "Built a verified offline copy of the help site that the POCs ingest: 1,743 of 1,743 articles, 0 missing in the final audit, plus 835 API reference pages captured by a scraper that is unable to send requests to the API it documents.",
     "Shipped 23 POC releases and hotfixes in under two weeks (Oct 28 – Nov 10). The last release, v0.027, passes 162 Python tests, 74 host checks and 8 PostgreSQL integration checks with a 0-warning build. These tests cover wiring, validation and recovery; there are no live answer-accuracy numbers.",
-    "Turned the POCs into a reviewed enterprise design: support-portal integration, SSO/tenant separation, client-facing self-service and ReadMe.io publishing are designed, not built. Independent Claude and Gemini reviews of the 59-table production schema shaped it."
+    "Turned the POCs into a reviewed enterprise design: support-portal integration, SSO/tenant separation, client-facing self-service and ReadMe.io publishing are **designed, not built**. Independent Claude and Gemini reviews of the 59-table production schema shaped it."
    ],
    "metrics": [
     "23 releases",
@@ -72,7 +104,36 @@ window.SHOWCASE = {
     "end": "2026-11"
    },
    "tests": 162,
-   "commits": 36
+   "commits": 36,
+   "related": [
+    "knowledge-base-assistant",
+    "confluence-to-guide-converter",
+    "video-transcriber"
+   ],
+   "cards": {
+    "hub": {
+     "tagline": "Verified ingestion → pgvector hybrid retrieval → Assistant plus independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).",
+     "highlight": "Two working POCs (documentation gap analysis and verified Q&A) through 20+ releases, each with a verification ledger.",
+     "stack": [
+      ".NET 10",
+      "Python",
+      "PostgreSQL/pgvector",
+      "Ollama",
+      "Codex"
+     ]
+    },
+    "profile": {
+     "tagline": "Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the design for portal, SSO and client-facing rollout.",
+     "highlight": "Answers are only published when every claim is backed by a cited excerpt; 20+ releases in two weeks, each with a verification ledger.",
+     "stack": [
+      ".NET 10",
+      "Python",
+      "PostgreSQL + pgvector",
+      "Ollama",
+      "Codex"
+     ]
+    }
+   }
   },
   {
    "repo": "knowledge-base-assistant",
@@ -111,7 +172,20 @@ window.SHOWCASE = {
     "end": "2026-07"
    },
    "tests": 812,
-   "commits": 341
+   "commits": 341,
+   "related": [
+    "blns-sanctions-screening-rag",
+    "local-llm-setup",
+    "enhancement-spec-generator"
+   ],
+   "cards": {
+    "hub": {
+     "tagline": "Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option (continued in enterprise-knowledge-platform)."
+    },
+    "profile": {
+     "tagline": "Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option."
+    }
+   }
   },
   {
    "repo": "blns-sanctions-screening-rag",
@@ -124,7 +198,7 @@ window.SHOWCASE = {
     "The original pipeline runs entirely on one Windows machine with an 8 GB consumer GPU, with no cloud calls.",
     "Safety gates make sure a weak match is never auto-cleared and a failure on one alert never sinks a batch.",
     "Pivoted from a QLoRA fine-tune that hallucinated audit claims to a grounded RAG + deterministic-scoring design, which scored 48/50 on the constructed evaluation set.",
-    "Four more months of measured iterations (0.27 s/row deterministic gates, 84% leave-one-out agreement, a 6-model bake-off) became the production product ClearScreen."
+    "Four more months of measured iterations (0.27 s/row deterministic gates, 84% leave-one-out agreement, a 6-model bake-off) became the production product [ClearScreen](https://github.com/Ark310/clearscreen)."
    ],
    "metrics": [
     "48/50 on eval set",
@@ -139,7 +213,8 @@ window.SHOWCASE = {
     "Groq",
     "ChromaDB",
     "SQLite",
-    "rapidfuzz"
+    "rapidfuzz",
+    ".NET 8"
    ],
    "featured": true,
    "fork": false,
@@ -150,7 +225,184 @@ window.SHOWCASE = {
     "end": "2026-10"
    },
    "tests": 715,
-   "commits": 168
+   "commits": 168,
+   "related": [
+    "clearscreen",
+    "blns-api-bridge",
+    "local-llm-setup"
+   ],
+   "cards": {
+    "hub": {
+     "highlight": "Four months of measured experiments (0.27 s/row gates, 84% leave-one-out agreement, a 6-model bake-off) that became a production product.",
+     "stack": [
+      "Python",
+      "FastAPI",
+      "Ollama",
+      "Groq",
+      "ChromaDB"
+     ]
+    },
+    "profile": {
+     "note": "the research behind ClearScreen",
+     "tagline": "fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.",
+     "highlight": "Four months of measured experiments (0.27 s/row gates, 84% leave-one-out agreement, a 6-model bake-off) that became a production product.",
+     "stack": [
+      "Python",
+      "Ollama",
+      "ChromaDB",
+      "FastAPI",
+      ".NET 8"
+     ]
+    }
+   }
+  },
+  {
+   "repo": "blns-api-bridge",
+   "title": "BLNS API Bridge",
+   "category": "ai",
+   "tagline": ".NET 8 / IIS reverse proxy that exposed the localhost-only screening engine through a route allow-list and constant-time key check.",
+   "why": "A screening engine that runs a local LLM on personal data should never listen on the network itself, yet other machines still had to call it. The machine already ran IIS, so the smallest safe answer was a thin .NET front door that forwards only named routes to the engine on loopback.",
+   "impact": [
+    "Kept the Python/LLM engine bound to `127.0.0.1` for its whole life (July to October 2026), with every reachable route listed explicitly in 111 lines of C#.",
+    "Carried the engine through 16 redeploys between 28 Sep and 5 Oct as the gate pipelines and the six-model bake-off were added, with a backup of the deployed build before each one.",
+    "Its limits (manual route edits, an optional key) shaped the product's replacement: Caddy behind Cloudflare with mandatory per-client API keys in ClearScreen."
+   ],
+   "metrics": [
+    ".NET 8 · IIS",
+    "16 redeploys",
+    "26 allow-listed routes"
+   ],
+   "stack": [
+    "C#",
+    ".NET 8",
+    "ASP.NET Core",
+    "IIS"
+   ],
+   "featured": false,
+   "fork": false,
+   "upstream": null,
+   "external": false,
+   "dates": {
+    "start": "2026-07",
+    "end": "2026-10"
+   },
+   "tests": null,
+   "commits": 14,
+   "related": [
+    "clearscreen",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ],
+   "cards": {
+    "hub": {
+     "highlight": "Kept the Python/LLM engine off the network during the POC; later replaced by Caddy + Cloudflare in ClearScreen.",
+     "stack": [
+      "C#",
+      "ASP.NET Core",
+      "IIS"
+     ]
+    }
+   }
+  },
+  {
+   "repo": "onboarding-forms-mas",
+   "title": "FormsHub MAS (pseudonym)",
+   "category": "ai",
+   "tagline": "Multi-agent support assistant: docs-first answers, then a bounded read-only ticket search with layered PII redaction before any model sees the text.",
+   "why": "Support answers for the product were split between the documentation site and years of old tickets in the support portal, and finding them by hand was slow. Old tickets also contain customer names and contact details that must never be pasted into an AI chat. I wanted one question box that checks the docs first, then the ticket history, and only shows ticket evidence after the personal data has been removed.",
+   "impact": [
+    "Replaced two manual searches with one automatic pipeline: docs first, then a bounded read-only ticket search capped at 30 tickets, 6 queries and 12 images",
+    "Final release passes 212 automated checks: 77 workflow, 16 KB contract, 98 privacy, 16 ReadMe and 5 browser readiness",
+    "One recorded live run reviewed 30 tickets, 178 text items and 12 images in about 520 seconds, without any write access to the portal"
+   ],
+   "metrics": [
+    "9 releases in 8 days",
+    "212 checks",
+    "4 live agent roles"
+   ],
+   "stack": [
+    "C#/.NET 10",
+    "ASP.NET Core",
+    "MCP",
+    "Playwright",
+    "Codex CLI",
+    "ReadMe API"
+   ],
+   "featured": false,
+   "fork": false,
+   "upstream": null,
+   "external": false,
+   "dates": {
+    "start": "2026-10",
+    "end": "2026-10"
+   },
+   "tests": 212,
+   "commits": 17,
+   "related": [
+    "enterprise-knowledge-platform",
+    "knowledge-base-assistant",
+    "confluence-to-guide-converter"
+   ],
+   "cards": {
+    "hub": {
+     "highlight": "Answers support questions from product docs and past tickets without exposing customer data to the model.",
+     "stack": [
+      "C#/.NET 10",
+      "MCP",
+      "Playwright",
+      "Codex CLI"
+     ]
+    }
+   }
+  },
+  {
+   "repo": "video-transcriber",
+   "title": "Video Transcriber",
+   "category": "ai",
+   "tagline": "Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.",
+   "why": "Training and walkthrough recordings needed accurate subtitles, but cloud transcription sends recordings off the machine and still makes mistakes. Plain local Whisper was close, but now and then it hallucinated looping or invented lines. I wanted a tool that keeps everything local and catches those spans by itself.",
+   "impact": [
+    "Word accuracy against the Teams transcript of a 13-minute walkthrough went from **92.5 to 95.5** after the repair step, and WER from 7.5% to 4.5%.",
+    "Repairing the hallucinated span cut extra (inserted) words from **79 to 19**.",
+    "Runs fully on a local 8 GB GPU (Whisper and pyannote take turns on the card). Only `<video>.srt` is ever written next to a video, and **12** unit tests cover the repair and speaker logic."
+   ],
+   "metrics": [
+    "95.5 word accuracy vs Teams",
+    "WER 7.5% → 4.5%"
+   ],
+   "stack": [
+    "Python",
+    "faster-whisper",
+    "pyannote",
+    "PyTorch CUDA",
+    "Tkinter"
+   ],
+   "featured": false,
+   "fork": false,
+   "upstream": null,
+   "external": false,
+   "dates": {
+    "start": "2026-10",
+    "end": "2026-10"
+   },
+   "tests": 12,
+   "commits": 8,
+   "related": [
+    "youtube-video-downloader",
+    "readai-meeting-downloader",
+    "enterprise-knowledge-platform"
+   ],
+   "cards": {
+    "hub": {
+     "highlight": "Word accuracy against the Teams transcript rose from 92.5 to 95.5 after the repair step, fully on-device.",
+     "stack": [
+      "Python",
+      "faster-whisper",
+      "pyannote",
+      "CUDA"
+     ]
+    }
+   }
   },
   {
    "repo": "local-llm-setup",
@@ -183,7 +435,12 @@ window.SHOWCASE = {
     "end": "2026-07"
    },
    "tests": null,
-   "commits": 9
+   "commits": 9,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "enhancement-spec-generator"
+   ]
   },
   {
    "repo": "enhancement-spec-generator",
@@ -215,7 +472,12 @@ window.SHOWCASE = {
     "end": "2026-05"
    },
    "tests": 37,
-   "commits": 16
+   "commits": 16,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "claude-sessions-tracker",
@@ -248,7 +510,12 @@ window.SHOWCASE = {
     "end": "2026-05"
    },
    "tests": 30,
-   "commits": 34
+   "commits": 34,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "claude-session-tracker",
@@ -312,7 +579,12 @@ window.SHOWCASE = {
     "end": "2026-05"
    },
    "tests": null,
-   "commits": 4
+   "commits": 4,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "codex-skills",
@@ -343,7 +615,12 @@ window.SHOWCASE = {
     "end": "2026-06"
    },
    "tests": null,
-   "commits": 7
+   "commits": 7,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "claude-config-transfer",
@@ -372,7 +649,12 @@ window.SHOWCASE = {
     "end": "2026-07"
    },
    "tests": null,
-   "commits": 5
+   "commits": 5,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "claude-account-switcher",
@@ -405,7 +687,12 @@ window.SHOWCASE = {
     "end": "2026-07"
    },
    "tests": 66,
-   "commits": 23
+   "commits": 23,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "codex-usage-tray",
@@ -437,7 +724,12 @@ window.SHOWCASE = {
     "end": "2026-06"
    },
    "tests": 43,
-   "commits": 16
+   "commits": 16,
+   "related": [
+    "knowledge-base-assistant",
+    "blns-sanctions-screening-rag",
+    "local-llm-setup"
+   ]
   },
   {
    "repo": "observatory",
@@ -472,107 +764,6 @@ window.SHOWCASE = {
    "commits": 28
   },
   {
-   "repo": "blns-api-bridge",
-   "title": "BLNS API Bridge",
-   "category": "ai",
-   "tagline": ".NET 8 / IIS reverse proxy that exposed the localhost-only screening engine through a route allow-list and constant-time key check.",
-   "why": "A screening engine that runs a local LLM on personal data should never listen on the network itself, yet other machines still had to call it. The machine already ran IIS, so the smallest safe answer was a thin .NET front door that forwards only named routes to the engine on loopback.",
-   "impact": [
-    "Kept the Python/LLM engine bound to `127.0.0.1` for its whole life (July to October 2026), with every reachable route listed explicitly in 111 lines of C#.",
-    "Carried the engine through 16 redeploys between 28 Sep and 5 Oct as the gate pipelines and the six-model bake-off were added, with a backup of the deployed build before each one.",
-    "Its limits (manual route edits, an optional key) shaped the product's replacement: Caddy behind Cloudflare with mandatory per-client API keys in ClearScreen."
-   ],
-   "metrics": [
-    ".NET 8 · IIS",
-    "16 redeploys",
-    "26 allow-listed routes"
-   ],
-   "stack": [
-    "C#",
-    ".NET 8",
-    "ASP.NET Core",
-    "IIS"
-   ],
-   "featured": false,
-   "fork": false,
-   "upstream": null,
-   "external": false,
-   "dates": {
-    "start": "2026-07",
-    "end": "2026-10"
-   },
-   "tests": null,
-   "commits": 14
-  },
-  {
-   "repo": "onboarding-forms-mas",
-   "title": "FormsHub MAS (pseudonym)",
-   "category": "ai",
-   "tagline": "Multi-agent support assistant: docs-first answers, then a bounded read-only ticket search with layered PII redaction before any model sees the text.",
-   "why": "Support answers for the product were split between the documentation site and years of old tickets in the support portal, and finding them by hand was slow. Old tickets also contain customer names and contact details that must never be pasted into an AI chat. I wanted one question box that checks the docs first, then the ticket history, and only shows ticket evidence after the personal data has been removed.",
-   "impact": [
-    "Replaced two manual searches with one automatic pipeline: docs first, then a bounded read-only ticket search capped at 30 tickets, 6 queries and 12 images",
-    "Final release passes 212 automated checks: 77 workflow, 16 KB contract, 98 privacy, 16 ReadMe and 5 browser readiness",
-    "One recorded live run reviewed 30 tickets, 178 text items and 12 images in about 520 seconds, without any write access to the portal"
-   ],
-   "metrics": [
-    "9 releases in 8 days",
-    "212 checks",
-    "4 live agent roles"
-   ],
-   "stack": [
-    "C#/.NET 10",
-    "ASP.NET Core",
-    "MCP",
-    "Playwright",
-    "Codex CLI",
-    "ReadMe API"
-   ],
-   "featured": false,
-   "fork": false,
-   "upstream": null,
-   "external": false,
-   "dates": {
-    "start": "2026-10",
-    "end": "2026-10"
-   },
-   "tests": 212,
-   "commits": 17
-  },
-  {
-   "repo": "video-transcriber",
-   "title": "Video Transcriber",
-   "category": "ai",
-   "tagline": "Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.",
-   "why": "Training and walkthrough recordings needed accurate subtitles, but cloud transcription sends recordings off the machine and still makes mistakes. Plain local Whisper was close, but now and then it hallucinated looping or invented lines. I wanted a tool that keeps everything local and catches those spans by itself.",
-   "impact": [
-    "Word accuracy against the Teams transcript of a 13-minute walkthrough went from 92.5 to 95.5 after the repair step, and WER from 7.5% to 4.5%.",
-    "Repairing the hallucinated span cut extra (inserted) words from 79 to 19.",
-    "Runs fully on a local 8 GB GPU (Whisper and pyannote take turns on the card). Only `<video>.srt` is ever written next to a video, and 12 unit tests cover the repair and speaker logic."
-   ],
-   "metrics": [
-    "95.5 word accuracy vs Teams",
-    "WER 7.5% → 4.5%"
-   ],
-   "stack": [
-    "Python",
-    "faster-whisper",
-    "pyannote",
-    "PyTorch CUDA",
-    "Tkinter"
-   ],
-   "featured": false,
-   "fork": false,
-   "upstream": null,
-   "external": false,
-   "dates": {
-    "start": "2026-10",
-    "end": "2026-10"
-   },
-   "tests": 12,
-   "commits": 8
-  },
-  {
    "repo": "report-downloader",
    "title": "Report Downloader",
    "category": "automation",
@@ -605,7 +796,12 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": 266,
-   "commits": 107
+   "commits": 107,
+   "related": [
+    "incident-report-scraper",
+    "portal-account-deactivator",
+    "mailing-list-builder"
+   ]
   },
   {
    "repo": "incident-report-scraper",
@@ -639,7 +835,12 @@ window.SHOWCASE = {
     "end": "2026-07"
    },
    "tests": 204,
-   "commits": 59
+   "commits": 59,
+   "related": [
+    "report-downloader",
+    "portal-account-deactivator",
+    "mailing-list-builder"
+   ]
   },
   {
    "repo": "portal-account-deactivator",
@@ -672,7 +873,12 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": 138,
-   "commits": 31
+   "commits": 31,
+   "related": [
+    "report-downloader",
+    "incident-report-scraper",
+    "mailing-list-builder"
+   ]
   },
   {
    "repo": "mailing-list-builder",
@@ -705,7 +911,12 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": 145,
-   "commits": 10
+   "commits": 10,
+   "related": [
+    "report-downloader",
+    "incident-report-scraper",
+    "portal-account-deactivator"
+   ]
   },
   {
    "repo": "ticket-watchlist-updater",
@@ -737,7 +948,12 @@ window.SHOWCASE = {
     "end": "2026-05"
    },
    "tests": null,
-   "commits": 7
+   "commits": 7,
+   "related": [
+    "report-downloader",
+    "incident-report-scraper",
+    "portal-account-deactivator"
+   ]
   },
   {
    "repo": "enhancement-checks-automation",
@@ -770,7 +986,12 @@ window.SHOWCASE = {
     "end": "2026-05"
    },
    "tests": null,
-   "commits": 8
+   "commits": 8,
+   "related": [
+    "report-downloader",
+    "incident-report-scraper",
+    "portal-account-deactivator"
+   ]
   },
   {
    "repo": "ticket-auto-updater",
@@ -799,39 +1020,12 @@ window.SHOWCASE = {
     "end": "2026-04"
    },
    "tests": null,
-   "commits": 5
-  },
-  {
-   "repo": "tickets-due-response-monitor",
-   "title": "Tickets Due Response Monitor",
-   "category": "automation",
-   "tagline": "Daily queue monitor that posts threshold alerts to the team through Power Automate Desktop.",
-   "why": "Tickets waiting on a reply piled up on busy days, and nobody noticed until the queue was large.",
-   "impact": [
-    "The team gets a message sized to the problem every weekday morning: nothing when the queue is short, and a clear call to action when it is too long.",
-    "79 logged runs turned an alert into a time series of queue health (6 to 63 tickets, mean about 35).",
-    "Output-only design (no webhook in the code) made it safe to share and easy to reuse."
-   ],
-   "metrics": [
-    "79 logged runs",
-    "daily 9 a.m. check"
-   ],
-   "stack": [
-    "Python",
-    "Playwright",
-    "pandas",
-    "Power Automate Desktop"
-   ],
-   "featured": false,
-   "fork": false,
-   "upstream": null,
-   "external": false,
-   "dates": {
-    "start": "2026-01",
-    "end": "2026-06"
-   },
-   "tests": null,
-   "commits": 5
+   "commits": 5,
+   "related": [
+    "report-downloader",
+    "incident-report-scraper",
+    "portal-account-deactivator"
+   ]
   },
   {
    "repo": "readai-meeting-downloader",
@@ -864,7 +1058,18 @@ window.SHOWCASE = {
     "end": "2026-10"
    },
    "tests": 14,
-   "commits": 5
+   "commits": 5,
+   "related": [
+    "video-transcriber",
+    "youtube-video-downloader",
+    "enterprise-knowledge-platform"
+   ],
+   "cards": {
+    "hub": {
+     "tagline": "Bulk exporter for Read AI meetings (recordings, reports, transcripts) into per-client folders.",
+     "highlight": "A whole meeting archive exported and sorted in one run, with self-implemented OAuth 2.1 + PKCE and DPAPI-encrypted credentials."
+    }
+   }
   },
   {
    "repo": "youtube-video-downloader",
@@ -873,9 +1078,9 @@ window.SHOWCASE = {
    "tagline": "One-window playlist and video downloader over yt-dlp, with quality presets and pause/resume.",
    "why": "A knowledge-base proof of concept needed a local corpus of public product and training videos. Downloading playlists one video at a time from the command line was slow and unfriendly. So I built a one-window app: paste a playlist link and walk away.",
    "impact": [
-    "Collected the video corpus for the knowledge-base POC, ready for local transcription with video-transcriber.",
+    "Collected the video corpus for the knowledge-base POC, ready for local transcription with [video-transcriber](https://github.com/Ark310/video-transcriber).",
     "Flat extraction turns a whole playlist into one queue row per video in seconds, and those videos then download one by one with pause, resume and stop.",
-    "5 quality presets (up to best available, or MP3) and cookies from 4 browsers, in a single Python file. ffmpeg needs no setup."
+    "**5** quality presets (up to best available, or MP3) and cookies from **4** browsers, in a single Python file. ffmpeg needs no setup."
    ],
    "metrics": [
     "single file",
@@ -896,7 +1101,54 @@ window.SHOWCASE = {
     "end": "2026-10"
    },
    "tests": 2,
-   "commits": 3
+   "commits": 3,
+   "related": [
+    "video-transcriber",
+    "readai-meeting-downloader",
+    "enterprise-knowledge-platform"
+   ],
+   "cards": {
+    "hub": {
+     "highlight": "Built the training-video corpus for the knowledge POCs."
+    }
+   }
+  },
+  {
+   "repo": "tickets-due-response-monitor",
+   "title": "Tickets Due Response Monitor",
+   "category": "automation",
+   "tagline": "Daily queue monitor that posts threshold alerts to the team through Power Automate Desktop.",
+   "why": "Tickets waiting on a reply piled up on busy days, and nobody noticed until the queue was large.",
+   "impact": [
+    "The team gets a message sized to the problem every weekday morning: nothing when the queue is short, and a clear call to action when it is too long.",
+    "79 logged runs turned an alert into a time series of queue health (6 to 63 tickets, mean about 35).",
+    "Output-only design (no webhook in the code) made it safe to share and easy to reuse."
+   ],
+   "metrics": [
+    "79 logged runs",
+    "daily 9 a.m. check"
+   ],
+   "stack": [
+    "Python",
+    "Playwright",
+    "pandas",
+    "Power Automate Desktop"
+   ],
+   "featured": false,
+   "fork": false,
+   "upstream": null,
+   "external": false,
+   "dates": {
+    "start": "2026-01",
+    "end": "2026-06"
+   },
+   "tests": null,
+   "commits": 5,
+   "related": [
+    "report-downloader",
+    "incident-report-scraper",
+    "portal-account-deactivator"
+   ]
   },
   {
    "repo": "reporting-tools-suite",
@@ -931,7 +1183,35 @@ window.SHOWCASE = {
     "end": "2026-10"
    },
    "tests": 2427,
-   "commits": 65
+   "commits": 65,
+   "related": [
+    "report-downloader",
+    "weekly-time-reports",
+    "resource-matrix",
+    "incident-report-scraper"
+   ],
+   "cards": {
+    "hub": {
+     "highlight": "One install and one sign-in per launch instead of four, golden-tested to calculate exactly as the originals did.",
+     "stack": [
+      "Python",
+      "PySide6",
+      "Playwright",
+      "Nuitka"
+     ]
+    },
+    "profile": {
+     "tagline": "Four reporting tools merged into one PySide6 desktop app with a shared 2FA sign-in and a Nuitka + Inno Setup installer.",
+     "highlight": "One install and one sign-in instead of four, golden-tested to calculate exactly as the originals did.",
+     "stack": [
+      "Python",
+      "PySide6",
+      "Playwright",
+      "Nuitka",
+      "Inno Setup"
+     ]
+    }
+   }
   },
   {
    "repo": "weekly-time-reports",
@@ -947,7 +1227,7 @@ window.SHOWCASE = {
    ],
    "metrics": [
     "48/48 legacy match",
-    "783 tests",
+    "811 tests",
     "11 releases"
    ],
    "stack": [
@@ -966,7 +1246,12 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": 811,
-   "commits": 147
+   "commits": 147,
+   "related": [
+    "resource-matrix",
+    "support-portal-dashboard-widgets",
+    "weekly-ticket-status-reporter"
+   ]
   },
   {
    "repo": "resource-matrix",
@@ -998,7 +1283,12 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": 510,
-   "commits": 20
+   "commits": 20,
+   "related": [
+    "weekly-time-reports",
+    "support-portal-dashboard-widgets",
+    "weekly-ticket-status-reporter"
+   ]
   },
   {
    "repo": "support-portal-dashboard-widgets",
@@ -1028,7 +1318,12 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": null,
-   "commits": 13
+   "commits": 13,
+   "related": [
+    "weekly-time-reports",
+    "resource-matrix",
+    "weekly-ticket-status-reporter"
+   ]
   },
   {
    "repo": "weekly-ticket-status-reporter",
@@ -1059,7 +1354,12 @@ window.SHOWCASE = {
     "end": "2026-01"
    },
    "tests": null,
-   "commits": 6
+   "commits": 6,
+   "related": [
+    "weekly-time-reports",
+    "resource-matrix",
+    "support-portal-dashboard-widgets"
+   ]
   },
   {
    "repo": "average-days-in-status",
@@ -1089,7 +1389,12 @@ window.SHOWCASE = {
     "end": "2026-03"
    },
    "tests": null,
-   "commits": 6
+   "commits": 6,
+   "related": [
+    "weekly-time-reports",
+    "resource-matrix",
+    "support-portal-dashboard-widgets"
+   ]
   },
   {
    "repo": "office-automation-scripts",
@@ -1119,7 +1424,12 @@ window.SHOWCASE = {
     "end": "2026-01"
    },
    "tests": null,
-   "commits": 3
+   "commits": 3,
+   "related": [
+    "weekly-time-reports",
+    "resource-matrix",
+    "support-portal-dashboard-widgets"
+   ]
   },
   {
    "repo": "confluence-to-guide-converter",
@@ -1151,7 +1461,10 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": 90,
-   "commits": 22
+   "commits": 22,
+   "related": [
+    "workflow-spec-docs"
+   ]
   },
   {
    "repo": "workflow-spec-docs",
@@ -1181,7 +1494,10 @@ window.SHOWCASE = {
     "end": "2026-09"
    },
    "tests": null,
-   "commits": 4
+   "commits": 4,
+   "related": [
+    "confluence-to-guide-converter"
+   ]
   },
   {
    "repo": "gcc-server-2019-installer",
@@ -1923,6 +2239,36 @@ window.SHOWCASE = {
       ]
      },
      {
+      "name": "pgvector / HNSW",
+      "where": [
+       "projects:ai"
+      ]
+     },
+     {
+      "name": "Multi-Agent Systems",
+      "where": [
+       "projects:ai"
+      ]
+     },
+     {
+      "name": "MCP",
+      "where": [
+       "projects:ai"
+      ]
+     },
+     {
+      "name": "LLM Answer Verification",
+      "where": [
+       "projects:ai"
+      ]
+     },
+     {
+      "name": "Whisper / pyannote",
+      "where": [
+       "projects:ai"
+      ]
+     },
+     {
       "name": "QLoRA Fine-Tuning",
       "where": [
        "projects:ai"
@@ -2049,6 +2395,12 @@ window.SHOWCASE = {
       "name": "SQL Server",
       "where": [
        "projects:reporting"
+      ]
+     },
+     {
+      "name": "PostgreSQL",
+      "where": [
+       "projects:ai"
       ]
      },
      {
@@ -2187,7 +2539,7 @@ window.SHOWCASE = {
       ]
      },
      {
-      "name": ".NET",
+      "name": "C# / .NET / ASP.NET Core",
       "where": [
        "projects:ai"
       ]
@@ -3293,6 +3645,22 @@ window.SHOWCASE = {
    "repos": 40,
    "commits": 1332,
    "tests": 6805
+  },
+  "profileFeatured": [
+   "clearscreen",
+   "enterprise-knowledge-platform",
+   "reporting-tools-suite",
+   "knowledge-base-assistant",
+   "blns-sanctions-screening-rag",
+   "claude-sessions-tracker",
+   "weekly-time-reports"
+  ],
+  "home": {
+   "featured": [
+    "clearscreen",
+    "enterprise-knowledge-platform",
+    "reporting-tools-suite"
+   ]
   }
  }
 };

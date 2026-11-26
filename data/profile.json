@@ -10,5 +10,21 @@
   "repos": 40,
   "commits": 1332,
   "tests": 6805
+ },
+ "profileFeatured": [
+  "clearscreen",
+  "enterprise-knowledge-platform",
+  "reporting-tools-suite",
+  "knowledge-base-assistant",
+  "blns-sanctions-screening-rag",
+  "claude-sessions-tracker",
+  "weekly-time-reports"
+ ],
+ "home": {
+  "featured": [
+   "clearscreen",
+   "enterprise-knowledge-platform",
+   "reporting-tools-suite"
+  ]
  }
 }
