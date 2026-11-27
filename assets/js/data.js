@@ -9,11 +9,11 @@ window.SHOWCASE = {
    "impact": [
     "In production with clients on AWS EC2 behind Cloudflare: 9 releases (1.0.0 → 1.5.0) in 9 days, installed with one click on Windows Server.",
     "Exact repeats and clear non-matches are decided in well under a second, with no AI. Anything uncertain goes to a human (REVIEW), never to an automatic clear.",
-    "84 pytest test functions plus an end-to-end smoke test. The demo rehearsal on 1.3.0 gave 38 of 38 expected results for the deterministic groups and the security checks. The POC flow it grew from got 26 of 26 decisions right, with 0 false clears, against 19,992 whitelisted records."
+    "84 pytest test functions plus an end-to-end smoke test. The demo rehearsal on 1.3.0 gave 38 of 38 expected results for the deterministic groups and the security checks. The R&D flow it grew from got 26 of 26 decisions right, with 0 false clears, against 19,992 whitelisted records."
    ],
    "metrics": [
     "9 releases in 9 days",
-    "0 false clears in POC flow test",
+    "0 false clears in R&D flow test",
     "84 tests"
    ],
    "stack": [
@@ -351,7 +351,7 @@ window.SHOWCASE = {
    ],
    "cards": {
     "hub": {
-     "highlight": "Kept the Python/LLM engine off the network during the POC; later replaced by Caddy + Cloudflare in ClearScreen.",
+     "highlight": "Kept the Python/LLM engine off the network during the R&D; later replaced by Caddy + Cloudflare in ClearScreen.",
      "stack": [
       "C#",
       "ASP.NET Core",
