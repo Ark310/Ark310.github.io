@@ -2973,7 +2973,7 @@ window.SHOWCASE = {
      {
       "name": "Automation & AI",
       "bullets": [
-       "Took a privacy-sensitive **local RAG prototype** through measured R&D to a **production, client-facing API** with deterministic checks and a fact-checked AI review step, deployed on **AWS EC2 (Windows Server) behind Cloudflare** with a hardened one-click installer and an admin app.",
+       "Took a privacy-sensitive **AI prototype** through measured R&D to a **production, client-facing service** with deterministic checks and a fact-checked AI review step.",
        "Independently designed and set up **privacy-sensitive local AI infrastructure** and RAG-based internal knowledge tools for confidential use cases; owned requirements, prototyping, testing, documentation and iteration with developers.",
        "Lead AI enablement: identify practical use cases, build presentations and demos, mentor teams on adoption, translate operational needs into technical requirements, and secure stakeholder buy-in for AI-enabled workflows.",
        "Build AI-, Python-, SQL-, REST- and Power Automate-based tooling plus Slack automations and connectors for reminders, reporting and repetitive tasks, reducing manual coordination across support and project work.",
@@ -3009,9 +3009,6 @@ window.SHOWCASE = {
      "Power Automate",
      "Claude Code",
      "Local LLMs / RAG",
-     "FastAPI",
-     "AWS EC2",
-     "Cloudflare",
      "Remote support tools"
     ],
     "metrics": [
