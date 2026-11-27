@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Video Transcriber</h1></section>
+<article class="project" data-repo="video-transcriber">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Video Transcriber</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>Video Transcriber</h1>
+  <p class="lead">Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.</p>
+  <p class="meta">Oct 2026 – Oct 2026 · 12 tests · 8 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">faster-whisper</span><span class="chip">pyannote</span><span class="chip">PyTorch CUDA</span><span class="chip">Tkinter</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/video-transcriber" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Training and walkthrough recordings needed accurate subtitles, but cloud transcription sends recordings off the machine and still makes mistakes. Plain local Whisper was close, but now and then it hallucinated looping or invented lines. I wanted a tool that keeps everything local and catches those spans by itself.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Word accuracy against the Teams transcript of a 13-minute walkthrough went from <strong>92.5 to 95.5</strong> after the repair step, and WER from 7.5% to 4.5%.</li><li>Repairing the hallucinated span cut extra (inserted) words from <strong>79 to 19</strong>.</li><li>Runs fully on a local 8 GB GPU (Whisper and pyannote take turns on the card). Only <code>&lt;video&gt;.srt</code> is ever written next to a video, and <strong>12</strong> unit tests cover the repair and speaker logic.</li></ul>
+  <div class="chips"><span class="chip chip-metric">95.5 word accuracy vs Teams</span><span class="chip chip-metric">WER 7.5% → 4.5%</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../youtube-video-downloader/">YouTube Video Downloader</a><span>One-window playlist and video downloader over yt-dlp, with quality presets and pause/resume.</span></li><li><a href="../readai-meeting-downloader/">Read AI Meeting Downloader</a><span>Bulk exporter for Read AI meetings (recordings, reports, transcripts) into per-client folders, with self-implemented OAuth 2.1 + PKCE.</span></li><li><a href="../enterprise-knowledge-platform/">Enterprise Knowledge Platform</a><span>Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../onboarding-forms-mas/">← FormsHub MAS (pseudonym)</a><a rel="next" href="../local-llm-setup/">Local LLM Setup →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

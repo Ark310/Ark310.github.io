@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Claude Session Manager (web)</h1></section>
+<article class="project" data-repo="claude-session-tracker">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Claude Session Manager (web)</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>Claude Session Manager (web)</h1>
+  <p class="lead">Terminal-themed Next.js dashboard to browse, control and audit Claude Code session history.</p>
+  <p class="meta">Jun 2026 – Jun 2026 · 7 commits</p>
+  <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">Vitest</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/claude-session-tracker" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Claude Code keeps every session as a raw JSONL file. With dozens of repos and hundreds of sessions there was no way to search them, see which were still running, or clean up stale files safely.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Searchable, keyboard-driven session list with full conversation replay and per-model token stats.</li><li>Destructive actions are safe by design: a typed confirmation gate for kills, soft delete to a recoverable trash, and an append-only audit log.</li><li>A read-only mode disables every mutation at the server-action level.</li></ul>
+  <div class="chips"><span class="chip chip-metric">audit log</span><span class="chip chip-metric">read-only mode</span><span class="chip chip-metric">Vitest suite</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../clearscreen/">ClearScreen</a><span>The production-ready version of my BLNS sanctions-screening RAG R&amp;D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.</span></li><li><a href="../enterprise-knowledge-platform/">Enterprise Knowledge Platform</a><span>Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).</span></li><li><a href="../knowledge-base-assistant/">Knowledge Base Assistant</a><span>Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../claude-sessions-tracker/">← Claude Sessions Tracker</a><a rel="next" href="../codex-session-manager/">Codex Session Manager →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

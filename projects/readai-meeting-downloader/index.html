@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Read AI Meeting Downloader</h1></section>
+<article class="project" data-repo="readai-meeting-downloader">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Read AI Meeting Downloader</span></nav>
+  <p class="eyebrow">⚙️ Desktop &amp; Browser Automation</p>
+  <h1>Read AI Meeting Downloader</h1>
+  <p class="lead">Bulk exporter for Read AI meetings (recordings, reports, transcripts) into per-client folders, with self-implemented OAuth 2.1 + PKCE.</p>
+  <p class="meta">Oct 2026 – Oct 2026 · 14 tests · 5 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">DPAPI</span><span class="chip">ffmpeg</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/readai-meeting-downloader" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>The meeting-notes service had no practical bulk export, so archiving client meetings meant opening and downloading each one by hand. The recordings it served also couldn&#x27;t be seeked in desktop players. I wanted a one-pass archive, sorted by client, that never stores credentials in plain text.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Bulk export in one pass: each meeting becomes a recording, a Markdown report and a transcript, filed in a per-client folder with a CSV index</li><li>Recordings made seekable with a lossless ffmpeg remux, at about 1 second per hour of video, with no re-encoding</li><li>No third-party dependencies, credentials encrypted with Windows DPAPI, and 14 offline unit tests passing</li></ul>
+  <div class="chips"><span class="chip chip-metric">0 dependencies</span><span class="chip chip-metric">14 tests</span><span class="chip chip-metric">OAuth 2.1 + PKCE</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../video-transcriber/">Video Transcriber</a><span>Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.</span></li><li><a href="../youtube-video-downloader/">YouTube Video Downloader</a><span>One-window playlist and video downloader over yt-dlp, with quality presets and pause/resume.</span></li><li><a href="../enterprise-knowledge-platform/">Enterprise Knowledge Platform</a><span>Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../ticket-auto-updater/">← Ticket Auto Updater</a><a rel="next" href="../youtube-video-downloader/">YouTube Video Downloader →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

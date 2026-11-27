@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Portal Account De-Activator</h1></section>
+<article class="project" data-repo="portal-account-deactivator">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Portal Account De-Activator</span></nav>
+  <p class="eyebrow">⚙️ Desktop &amp; Browser Automation</p>
+  <h1>Portal Account De-Activator</h1>
+  <p class="lead">Safe batch offboarding of portal accounts: read-only preview, confirm gate, per-account verification and a full audit trail.</p>
+  <p class="meta">Sep 2026 – Sep 2026 · 138 tests · 31 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">Playwright</span><span class="chip">keyring</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/portal-account-deactivator" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Offboarding meant opening each leaver&#x27;s edit form and unticking Active, one by one. The substring filter and a Delete button right next to Edit made a mistake easy and expensive.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>A whole batch of accounts is deactivated in one run instead of one form at a time.</li><li>Nothing is written before an explicit Confirm, and every change is re-read before it counts as done, with an unverified save treated as a failure.</li><li>Every run leaves an audit CSV and log for compliance.</li></ul>
+  <div class="chips"><span class="chip chip-metric">138 offline tests</span><span class="chip chip-metric">6 live tests</span><span class="chip chip-metric">3 days spec → exe</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../report-downloader/">Report Downloader</a><span>One-click month-end PDF/Excel dashboard exports for about 30 clients, plus an auto-built billing CSV.</span></li><li><a href="../incident-report-scraper/">Incident Report Scraper</a><span>Scrapes a support portal&#x27;s incidents into a change-tracked Excel workbook and an offline HTML dashboard with sentiment.</span></li><li><a href="../mailing-list-builder/">Mailing List Builder</a><span>Mailing lists built from the portal roster as saved rules plus exceptions, with one-click Outlook export.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../incident-report-scraper/">← Incident Report Scraper</a><a rel="next" href="../mailing-list-builder/">Mailing List Builder →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

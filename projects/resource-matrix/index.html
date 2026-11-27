@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Resource Matrix</h1></section>
+<article class="project" data-repo="resource-matrix">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Resource Matrix</span></nav>
+  <p class="eyebrow">📊 Reporting &amp; Analytics</p>
+  <h1>Resource Matrix</h1>
+  <p class="lead">Monthly capacity, utilisation and sprint-load matrix per department and person, reconciled to the hour.</p>
+  <p class="meta">Aug 2026 – Sep 2026 · 510 tests · 20 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">Playwright</span><span class="chip">T-SQL</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/resource-matrix" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>An engineering manager wanted one screen for capacity, logged hours, sprint plans and unplanned work, but the portal&#x27;s exports disagreed with each other and with its own screens.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>One screen and a one-click PDF answer capacity questions for any month.</li><li>Found that the portal&#x27;s own report charged a flat three holidays where a location had two, double-counted holidays inside leave, and repeated lifetime hours on every sprint row.</li><li>Reconciled 448 person-months and fixed leave paging that had stopped at 100 of 1,028 records.</li></ul>
+  <div class="chips"><span class="chip chip-metric">510 tests</span><span class="chip chip-metric">448 person-months reconciled</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../weekly-time-reports/">Weekly Time Reports</a><span>A portal-driven desktop app that replaced a hand-maintained weekly timesheet workbook.</span></li><li><a href="../support-portal-dashboard-widgets/">Support Portal Dashboard Widgets</a><span>SQL dashboard widgets (misclassification checks, SLA, open tickets) and the bugs behind the numbers.</span></li><li><a href="../weekly-ticket-status-reporter/">Weekly Ticket Status Reporter</a><span>Weekly backlog status workbook with week-over-week trends, built from two ticket exports.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../weekly-time-reports/">← Weekly Time Reports</a><a rel="next" href="../support-portal-dashboard-widgets/">Support Portal Dashboard Widgets →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

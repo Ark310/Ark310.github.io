@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Confluence to Guide Converter</h1></section>
+<article class="project" data-repo="confluence-to-guide-converter">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Confluence to Guide Converter</span></nav>
+  <p class="eyebrow">📚 Documentation &amp; Specs</p>
+  <h1>Confluence to Guide Converter</h1>
+  <p class="lead">Offline pipeline that turns a flat Confluence knowledge base into a structured ReadMe guide site.</p>
+  <p class="meta">Sep 2026 – Sep 2026 · 90 tests · 22 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">YAML</span><span class="chip">rdme</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/confluence-to-guide-converter" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>About 685 help articles across 27 spaces were moving to ReadMe, but Confluence was flat (a 133-item sidebar) and the earlier scrape had no page identity, so nothing could be updated in place.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Derives a navigable hierarchy, rewrites every body to ReadMe-ready MDX and assigns stable slugs keyed on page IDs.</li><li>The build is only accepted once rdme&#x27;s dry run passes on all 730 pages.</li><li>Live probes caught three spec errors and a design flaw that would have published nothing, before any of it shipped.</li></ul>
+  <div class="chips"><span class="chip chip-metric">730 pages</span><span class="chip chip-metric">90 tests</span><span class="chip chip-metric">built in 1 day</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../workflow-spec-docs/">Workflow Spec Docs</a><span>Functional specs for configurable project → category → status workflows, published with GitHub Pages.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../office-automation-scripts/">← Office Automation Scripts</a><a rel="next" href="../workflow-spec-docs/">Workflow Spec Docs →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

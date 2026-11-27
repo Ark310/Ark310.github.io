@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Codex Usage Tray</h1></section>
+<article class="project" data-repo="codex-usage-tray">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Codex Usage Tray</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools · Fork of jens-duttke/usage-monitor-for-claude</p>
+  <h1>Codex Usage Tray</h1>
+  <p class="lead">Port of usage-monitor-for-claude to Codex: a tray monitor for the 5-hour and weekly limits via the Codex app-server.</p>
+  <p class="meta">Jun 2026 – Jun 2026 · 43 tests · 16 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">JSON-RPC</span><span class="chip">pystray</span><span class="chip">cx_Freeze</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/codex-usage-tray" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>The Claude tray monitor made limits glanceable, but Codex had no equivalent and no public usage endpoint.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>A glanceable tray icon for Codex limits, fed by the CLI&#x27;s local JSON-RPC server instead of stale logs or brittle scraping.</li><li>Handles the real-world failures that sank the first build: blocked PowerShell shims, logged-out CLIs and antivirus quarantines.</li><li>43 new tests cover the RPC client, CLI checks, popup and build targets.</li></ul>
+  <div class="chips"><span class="chip chip-metric">43 new tests</span><span class="chip chip-metric">791 tests total</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../knowledge-base-assistant/">Knowledge Base Assistant</a><span>Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.</span></li><li><a href="../blns-sanctions-screening-rag/">BLNS: Sanctions Screening R&amp;D</a><span>The RAG R&amp;D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.</span></li><li><a href="../local-llm-setup/">Local LLM Setup</a><span>Two isolated local LLM workloads on one 8 GB GPU, behind an authenticated per-user LAN gateway.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../claude-account-switcher/">← Claude Account Switcher</a><a rel="next" href="../observatory/">Observatory (fork) →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

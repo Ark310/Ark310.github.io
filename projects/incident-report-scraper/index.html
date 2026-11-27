@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Incident Report Scraper</h1></section>
+<article class="project" data-repo="incident-report-scraper">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Incident Report Scraper</span></nav>
+  <p class="eyebrow">⚙️ Desktop &amp; Browser Automation</p>
+  <h1>Incident Report Scraper</h1>
+  <p class="lead">Scrapes a support portal&#x27;s incidents into a change-tracked Excel workbook and an offline HTML dashboard with sentiment.</p>
+  <p class="meta">Jul 2026 – Jul 2026 · 204 tests · 59 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">PySide6</span><span class="chip">openpyxl</span><span class="chip">VADER</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/incident-report-scraper" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>The portal listed quality incidents but couldn&#x27;t answer what a team lead actually asks: which categories keep coming back, who is marked at fault, and how big and old the open backlog is.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>One click turns about 340 incidents into trends, leaderboards, backlog age and sentiment.</li><li>An incremental store detects genuine field changes between runs, giving the team a living record instead of snapshots.</li><li>All analysis runs fully offline, so no incident text leaves the machine, and a self-contained HTML report can be emailed as-is.</li></ul>
+  <div class="chips"><span class="chip chip-metric">~340 incidents</span><span class="chip chip-metric">204 tests</span><span class="chip chip-metric">12 days to v1.1</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../report-downloader/">Report Downloader</a><span>One-click month-end PDF/Excel dashboard exports for about 30 clients, plus an auto-built billing CSV.</span></li><li><a href="../portal-account-deactivator/">Portal Account De-Activator</a><span>Safe batch offboarding of portal accounts: read-only preview, confirm gate, per-account verification and a full audit trail.</span></li><li><a href="../mailing-list-builder/">Mailing List Builder</a><span>Mailing lists built from the portal roster as saved rules plus exceptions, with one-click Outlook export.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../report-downloader/">← Report Downloader</a><a rel="next" href="../portal-account-deactivator/">Portal Account De-Activator →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

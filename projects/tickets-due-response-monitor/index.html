@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Tickets Due Response Monitor</h1></section>
+<article class="project" data-repo="tickets-due-response-monitor">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Tickets Due Response Monitor</span></nav>
+  <p class="eyebrow">⚙️ Desktop &amp; Browser Automation</p>
+  <h1>Tickets Due Response Monitor</h1>
+  <p class="lead">Daily queue monitor that posts threshold alerts to the team through Power Automate Desktop.</p>
+  <p class="meta">Jan 2026 – Jun 2026 · 5 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">pandas</span><span class="chip">Power Automate Desktop</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/tickets-due-response-monitor" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Tickets waiting on a reply piled up on busy days, and nobody noticed until the queue was large.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>The team gets a message sized to the problem every weekday morning: nothing when the queue is short, and a clear call to action when it is too long.</li><li>79 logged runs turned an alert into a time series of queue health (6 to 63 tickets, mean about 35).</li><li>Output-only design (no webhook in the code) made it safe to share and easy to reuse.</li></ul>
+  <div class="chips"><span class="chip chip-metric">79 logged runs</span><span class="chip chip-metric">daily 9 a.m. check</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../report-downloader/">Report Downloader</a><span>One-click month-end PDF/Excel dashboard exports for about 30 clients, plus an auto-built billing CSV.</span></li><li><a href="../incident-report-scraper/">Incident Report Scraper</a><span>Scrapes a support portal&#x27;s incidents into a change-tracked Excel workbook and an offline HTML dashboard with sentiment.</span></li><li><a href="../portal-account-deactivator/">Portal Account De-Activator</a><span>Safe batch offboarding of portal accounts: read-only preview, confirm gate, per-account verification and a full audit trail.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../youtube-video-downloader/">← YouTube Video Downloader</a><a rel="next" href="../reporting-tools-suite/">Reporting Tools Suite →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>BLNS API Bridge</h1></section>
+<article class="project" data-repo="blns-api-bridge">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>BLNS API Bridge</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>BLNS API Bridge</h1>
+  <p class="lead">.NET 8 / IIS reverse proxy that exposed the localhost-only screening engine through a route allow-list and constant-time key check.</p>
+  <p class="meta">Jul 2026 – Oct 2026 · 14 commits</p>
+  <div class="chips"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">ASP.NET Core</span><span class="chip">IIS</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/blns-api-bridge" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>A screening engine that runs a local LLM on personal data should never listen on the network itself, yet other machines still had to call it. The machine already ran IIS, so the smallest safe answer was a thin .NET front door that forwards only named routes to the engine on loopback.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Kept the Python/LLM engine bound to <code>127.0.0.1</code> for its whole life (July to October 2026), with every reachable route listed explicitly in 111 lines of C#.</li><li>Carried the engine through 16 redeploys between 28 Sep and 5 Oct as the gate pipelines and the six-model bake-off were added, with a backup of the deployed build before each one.</li><li>Its limits (manual route edits, an optional key) shaped the product&#x27;s replacement: Caddy behind Cloudflare with mandatory per-client API keys in ClearScreen.</li></ul>
+  <div class="chips"><span class="chip chip-metric">.NET 8 · IIS</span><span class="chip chip-metric">16 redeploys</span><span class="chip chip-metric">26 allow-listed routes</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../clearscreen/">ClearScreen</a><span>The production-ready version of my BLNS sanctions-screening RAG R&amp;D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.</span></li><li><a href="../blns-sanctions-screening-rag/">BLNS: Sanctions Screening R&amp;D</a><span>The RAG R&amp;D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.</span></li><li><a href="../local-llm-setup/">Local LLM Setup</a><span>Two isolated local LLM workloads on one 8 GB GPU, behind an authenticated per-user LAN gateway.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../blns-sanctions-screening-rag/">← BLNS: Sanctions Screening R&amp;D</a><a rel="next" href="../onboarding-forms-mas/">FormsHub MAS (pseudonym) →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

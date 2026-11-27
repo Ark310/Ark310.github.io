@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Local LLM Setup</h1></section>
+<article class="project" data-repo="local-llm-setup">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Local LLM Setup</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>Local LLM Setup</h1>
+  <p class="lead">Two isolated local LLM workloads on one 8 GB GPU, behind an authenticated per-user LAN gateway.</p>
+  <p class="meta">Jul 2026 – Jul 2026 · 9 commits</p>
+  <div class="chips"><span class="chip">Ollama</span><span class="chip">PowerShell</span><span class="chip">Caddy</span><span class="chip">Windows</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/local-llm-setup" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>A team wanted a local reasoning model for its knowledge-base chatbot on a shared AI PC that already hosted a confidential KYC-analyst model. Two 7B models don&#x27;t fit in 8 GB of VRAM together, and raw Ollama has no authentication.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Repeatable PowerShell automation replaces a hand-built setup: one model server, two named models, one active at a time.</li><li>Colleagues reach the model only through a Caddy gateway with per-user bcrypt credentials that can be revoked individually.</li><li>Hard separation of prompts, data, logs and routes between the two workloads, written into AGENTS.md so AI coding agents follow it too.</li></ul>
+  <div class="chips"><span class="chip chip-metric">2 models on 8 GB</span><span class="chip chip-metric">per-user auth</span><span class="chip chip-metric">10 scripts verified</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../knowledge-base-assistant/">Knowledge Base Assistant</a><span>Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.</span></li><li><a href="../blns-sanctions-screening-rag/">BLNS: Sanctions Screening R&amp;D</a><span>The RAG R&amp;D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.</span></li><li><a href="../enhancement-spec-generator/">Enhancement Spec Generator</a><span>A /spec Claude Code plugin: brain dump in, validated enhancement-specification .docx out.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../video-transcriber/">← Video Transcriber</a><a rel="next" href="../enhancement-spec-generator/">Enhancement Spec Generator →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

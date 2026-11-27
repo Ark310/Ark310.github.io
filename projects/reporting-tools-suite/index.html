@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Reporting Tools Suite</h1></section>
+<article class="project" data-repo="reporting-tools-suite">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Reporting Tools Suite</span></nav>
+  <p class="eyebrow">📊 Reporting &amp; Analytics</p>
+  <h1>Reporting Tools Suite</h1>
+  <p class="lead">Four reporting tools in one desktop app, with a shared 2FA session broker and a Nuitka + Inno Setup installer.</p>
+  <p class="meta">Oct 2026 – Oct 2026 · 2,427 tests · 65 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">PySide6</span><span class="chip">Playwright</span><span class="chip">keyring</span><span class="chip">Nuitka</span><span class="chip">Inno Setup</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/reporting-tools-suite" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>A support team ran four separate reporting tools against two internal portals, each with its own window, sign-in and credential store. Once the support portal required a 30-second authenticator code, a morning of reporting meant typing codes again and again. I wanted one app with one sign-in per launch, without changing how any report is calculated.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Four desktop tools merged into one window with a single shared sign-in. The live smoke test showed exactly one 2FA prompt per session across all four apps.</li><li>Every metric preserved: each app&#x27;s original tests run in the merged tree (1,613 passing on day one), and a golden-output harness compares the suite&#x27;s copies against the originals.</li><li>Shipped as a natively compiled Nuitka build with a per-user installer that needs no admin rights. Passwords live only in Windows Credential Manager.</li></ul>
+  <div class="chips"><span class="chip chip-metric">4 apps → 1</span><span class="chip chip-metric">1 sign-in per launch</span><span class="chip chip-metric">62 commits in 15 days</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../report-downloader/">Report Downloader</a><span>One-click month-end PDF/Excel dashboard exports for about 30 clients, plus an auto-built billing CSV.</span></li><li><a href="../weekly-time-reports/">Weekly Time Reports</a><span>A portal-driven desktop app that replaced a hand-maintained weekly timesheet workbook.</span></li><li><a href="../resource-matrix/">Resource Matrix</a><span>Monthly capacity, utilisation and sprint-load matrix per department and person, reconciled to the hour.</span></li><li><a href="../incident-report-scraper/">Incident Report Scraper</a><span>Scrapes a support portal&#x27;s incidents into a change-tracked Excel workbook and an offline HTML dashboard with sentiment.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../tickets-due-response-monitor/">← Tickets Due Response Monitor</a><a rel="next" href="../weekly-time-reports/">Weekly Time Reports →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

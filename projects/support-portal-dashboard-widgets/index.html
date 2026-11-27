@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Support Portal Dashboard Widgets</h1></section>
+<article class="project" data-repo="support-portal-dashboard-widgets">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Support Portal Dashboard Widgets</span></nav>
+  <p class="eyebrow">📊 Reporting &amp; Analytics</p>
+  <h1>Support Portal Dashboard Widgets</h1>
+  <p class="lead">SQL dashboard widgets (misclassification checks, SLA, open tickets) and the bugs behind the numbers.</p>
+  <p class="meta">Apr 2026 – Sep 2026 · 13 commits</p>
+  <div class="chips"><span class="chip">T-SQL</span><span class="chip">SQL Server</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/support-portal-dashboard-widgets" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Dashboard numbers didn&#x27;t add up: a client&#x27;s widget disagreed with their export, tickets went missing from queues, and some sat under combinations the workflow doesn&#x27;t allow.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Each widget ships with the SQL, the bug that was found and how it was fixed.</li><li>The misclassified-tickets rulebook was proved against all 84 workflow branches and 1,987 rows before the SQL was written.</li><li>Root-caused a ticket missing from a response queue with read-only evidence gathering.</li></ul>
+  <div class="chips"><span class="chip chip-metric">84 branches verified</span><span class="chip chip-metric">1,987 rows</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../weekly-time-reports/">Weekly Time Reports</a><span>A portal-driven desktop app that replaced a hand-maintained weekly timesheet workbook.</span></li><li><a href="../resource-matrix/">Resource Matrix</a><span>Monthly capacity, utilisation and sprint-load matrix per department and person, reconciled to the hour.</span></li><li><a href="../weekly-ticket-status-reporter/">Weekly Ticket Status Reporter</a><span>Weekly backlog status workbook with week-over-week trends, built from two ticket exports.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../resource-matrix/">← Resource Matrix</a><a rel="next" href="../weekly-ticket-status-reporter/">Weekly Ticket Status Reporter →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Average Days in Status</h1></section>
+<article class="project" data-repo="average-days-in-status">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Average Days in Status</span></nav>
+  <p class="eyebrow">📊 Reporting &amp; Analytics</p>
+  <h1>Average Days in Status</h1>
+  <p class="lead">Time-in-status analytics in T-SQL, plus a batch ticket-to-PDF exporter.</p>
+  <p class="meta">Mar 2026 – Mar 2026 · 6 commits</p>
+  <div class="chips"><span class="chip">T-SQL</span><span class="chip">Python</span><span class="chip">Playwright</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/average-days-in-status" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>The team needed to know how long tickets sat in post-release testing, but the portal had no time-in-status report.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Pulls enter and exit dates straight from the ticket history, ready to average in Excel.</li><li>Batch-saves ticket print views with full history as PDFs for offline review.</li><li>Reused the login flow from the watchlist project instead of rewriting it.</li></ul>
+  <div class="chips"><span class="chip chip-metric">SQL + PDF tool</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../weekly-time-reports/">Weekly Time Reports</a><span>A portal-driven desktop app that replaced a hand-maintained weekly timesheet workbook.</span></li><li><a href="../resource-matrix/">Resource Matrix</a><span>Monthly capacity, utilisation and sprint-load matrix per department and person, reconciled to the hour.</span></li><li><a href="../support-portal-dashboard-widgets/">Support Portal Dashboard Widgets</a><span>SQL dashboard widgets (misclassification checks, SLA, open tickets) and the bugs behind the numbers.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../weekly-ticket-status-reporter/">← Weekly Ticket Status Reporter</a><a rel="next" href="../office-automation-scripts/">Office Automation Scripts →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

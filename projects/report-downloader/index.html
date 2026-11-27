@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Report Downloader</h1></section>
+<article class="project" data-repo="report-downloader">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Report Downloader</span></nav>
+  <p class="eyebrow">⚙️ Desktop &amp; Browser Automation</p>
+  <h1>Report Downloader</h1>
+  <p class="lead">One-click month-end PDF/Excel dashboard exports for about 30 clients, plus an auto-built billing CSV.</p>
+  <p class="meta">May 2026 – Sep 2026 · 266 tests · 107 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">Tkinter</span><span class="chip">openpyxl</span><span class="chip">PyInstaller</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/report-downloader" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Every month someone clicked through a reporting portal for about 30 clients: set filters, execute, export, rename and file each report, then copy billable totals into a billing sheet by hand. That meant hours of clicking with plenty of room for error.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>The whole month-end run happens unattended: pick clients, reports and month, press Start.</li><li>The billing CSV is built straight from the Excel downloads, so no totals are retyped.</li><li>One failing client never stops the others, and a single end-of-run summary lists anything that needs a human.</li><li>Exe shrank from 1.53 GB to 291 MB through deferred imports and targeted browser bundling.</li></ul>
+  <div class="chips"><span class="chip chip-metric">~30 clients per run</span><span class="chip chip-metric">266 tests</span><span class="chip chip-metric">1.53 GB → 291 MB exe</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../incident-report-scraper/">Incident Report Scraper</a><span>Scrapes a support portal&#x27;s incidents into a change-tracked Excel workbook and an offline HTML dashboard with sentiment.</span></li><li><a href="../portal-account-deactivator/">Portal Account De-Activator</a><span>Safe batch offboarding of portal accounts: read-only preview, confirm gate, per-account verification and a full audit trail.</span></li><li><a href="../mailing-list-builder/">Mailing List Builder</a><span>Mailing lists built from the portal roster as saved rules plus exceptions, with one-click Outlook export.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../observatory/">← Observatory (fork)</a><a rel="next" href="../incident-report-scraper/">Incident Report Scraper →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

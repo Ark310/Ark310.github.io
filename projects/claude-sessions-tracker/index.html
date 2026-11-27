@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Claude Sessions Tracker</h1></section>
+<article class="project" data-repo="claude-sessions-tracker">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Claude Sessions Tracker</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>Claude Sessions Tracker</h1>
+  <p class="lead">Desktop dashboard for local Claude Code sessions: tokens, models, subagents and one-click session management.</p>
+  <p class="meta">May 2026 – May 2026 · 30 tests · 34 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">CustomTkinter</span><span class="chip">Matplotlib</span><span class="chip">watchdog</span><span class="chip">SQLite</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/claude-sessions-tracker" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Running several Claude Code sessions and their subagents at once made it hard to see what was still running, which model each used and where the tokens were going. The CLI has no overview.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>One screen shows every session with live token usage summed from the transcripts, never estimated.</li><li>Kill, rename and delete sessions without hunting through terminals and folders.</li><li>Fully local: no network access and no API key.</li></ul>
+  <div class="chips"><span class="chip chip-metric">32 commits in ~5 hours</span><span class="chip chip-metric">30 tests</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../knowledge-base-assistant/">Knowledge Base Assistant</a><span>Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.</span></li><li><a href="../blns-sanctions-screening-rag/">BLNS: Sanctions Screening R&amp;D</a><span>The RAG R&amp;D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.</span></li><li><a href="../local-llm-setup/">Local LLM Setup</a><span>Two isolated local LLM workloads on one 8 GB GPU, behind an authenticated per-user LAN gateway.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../enhancement-spec-generator/">← Enhancement Spec Generator</a><a rel="next" href="../claude-session-tracker/">Claude Session Manager (web) →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

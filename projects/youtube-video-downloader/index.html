@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>YouTube Video Downloader</h1></section>
+<article class="project" data-repo="youtube-video-downloader">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>YouTube Video Downloader</span></nav>
+  <p class="eyebrow">⚙️ Desktop &amp; Browser Automation</p>
+  <h1>YouTube Video Downloader</h1>
+  <p class="lead">One-window playlist and video downloader over yt-dlp, with quality presets and pause/resume.</p>
+  <p class="meta">Oct 2026 – Oct 2026 · 2 tests · 3 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">yt-dlp</span><span class="chip">ffmpeg</span><span class="chip">Tkinter</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/youtube-video-downloader" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>A knowledge-base proof of concept needed a local corpus of public product and training videos. Downloading playlists one video at a time from the command line was slow and unfriendly. So I built a one-window app: paste a playlist link and walk away.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Collected the video corpus for the knowledge-base POC, ready for local transcription with <a href="https://github.com/Ark310/video-transcriber" rel="noopener">video-transcriber</a>.</li><li>Flat extraction turns a whole playlist into one queue row per video in seconds, and those videos then download one by one with pause, resume and stop.</li><li><strong>5</strong> quality presets (up to best available, or MP3) and cookies from <strong>4</strong> browsers, in a single Python file. ffmpeg needs no setup.</li></ul>
+  <div class="chips"><span class="chip chip-metric">single file</span><span class="chip chip-metric">playlist → queue</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../video-transcriber/">Video Transcriber</a><span>Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.</span></li><li><a href="../readai-meeting-downloader/">Read AI Meeting Downloader</a><span>Bulk exporter for Read AI meetings (recordings, reports, transcripts) into per-client folders, with self-implemented OAuth 2.1 + PKCE.</span></li><li><a href="../enterprise-knowledge-platform/">Enterprise Knowledge Platform</a><span>Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../readai-meeting-downloader/">← Read AI Meeting Downloader</a><a rel="next" href="../tickets-due-response-monitor/">Tickets Due Response Monitor →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

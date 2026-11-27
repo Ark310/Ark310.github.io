@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Enterprise Knowledge Platform</h1></section>
+<article class="project" data-repo="enterprise-knowledge-platform">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Enterprise Knowledge Platform</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>Enterprise Knowledge Platform</h1>
+  <p class="lead">Verified ingestion → pgvector hybrid retrieval → an Assistant plus an independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).</p>
+  <p class="meta">Oct 2026 – Nov 2026 · 162 tests · 36 commits</p>
+  <div class="chips"><span class="chip">C#/.NET 10</span><span class="chip">ASP.NET Core</span><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">Ollama</span><span class="chip">Codex</span><span class="chip">Playwright</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/enterprise-knowledge-platform" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Support answers about a complex financial product were only as good as whoever happened to remember them, and the knowledge was scattered across a help site, API docs, shared folders and training recordings. Generic AI answers sounded confident even when they were wrong for a given release. I wanted a system that answers only from the sources, proves every citation, and says plainly what it could not confirm.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Built a verified offline copy of the help site that the POCs ingest: 1,743 of 1,743 articles, 0 missing in the final audit, plus 835 API reference pages captured by a scraper that is unable to send requests to the API it documents.</li><li>Shipped 23 POC releases and hotfixes in under two weeks (Oct 28 – Nov 10). The last release, v0.027, passes 162 Python tests, 74 host checks and 8 PostgreSQL integration checks with a 0-warning build. These tests cover wiring, validation and recovery; there are no live answer-accuracy numbers.</li><li>Turned the POCs into a reviewed enterprise design: support-portal integration, SSO/tenant separation, client-facing self-service and ReadMe.io publishing are <strong>designed, not built</strong>. Independent Claude and Gemini reviews of the 59-table production schema shaped it.</li></ul>
+  <div class="chips"><span class="chip chip-metric">23 releases</span><span class="chip chip-metric">162 + 74 + 8 checks</span><span class="chip chip-metric">1,743 articles verified</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../knowledge-base-assistant/">Knowledge Base Assistant</a><span>Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.</span></li><li><a href="../confluence-to-guide-converter/">Confluence to Guide Converter</a><span>Offline pipeline that turns a flat Confluence knowledge base into a structured ReadMe guide site.</span></li><li><a href="../video-transcriber/">Video Transcriber</a><span>Local Whisper large-v3 + pyannote subtitle app that detects and re-decodes hallucinated spans and labels speakers.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../clearscreen/">← ClearScreen</a><a rel="next" href="../knowledge-base-assistant/">Knowledge Base Assistant →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

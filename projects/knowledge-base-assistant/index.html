@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>Knowledge Base Assistant</h1></section>
+<article class="project" data-repo="knowledge-base-assistant">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>Knowledge Base Assistant</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>Knowledge Base Assistant</h1>
+  <p class="lead">Scraper → markdown library → hybrid-RAG desktop chatbot with verified citations and an on-prem LLM option. Continued in Enterprise Knowledge Platform.</p>
+  <p class="meta">Jun 2026 – Jul 2026 · 812 tests · 341 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">ChromaDB</span><span class="chip">BM25/RRF</span><span class="chip">CrossEncoder</span><span class="chip">PySide6</span><span class="chip">Claude</span><span class="chip">Ollama</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/knowledge-base-assistant" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>A support team&#x27;s product knowledge was split between a Confluence help site (40+ spaces, five product lines) and years of fixes buried in support-ticket resolutions. Answering one customer question meant searching both by hand.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>One desktop assistant answers from both the help site and past ticket resolutions, with clickable citations that are verified before they are shown.</li><li>A measured retrieval overhaul lifted recall@8 from 0.816 to 0.920, and the trade-off against a 10× slower reranker was decided on data, not guesswork.</li><li>Ticket context is PII-redacted before it reaches any model, and an on-prem model option keeps confidential questions on the local network.</li><li>Grew from a release-notes scraper into two shipped apps over about 360 commits in six weeks.</li></ul>
+  <div class="chips"><span class="chip chip-metric">recall@8 0.816 → 0.920</span><span class="chip chip-metric">812 tests</span><span class="chip chip-metric">~360 commits</span><span class="chip chip-metric">19+ design specs</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../blns-sanctions-screening-rag/">BLNS: Sanctions Screening R&amp;D</a><span>The RAG R&amp;D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.</span></li><li><a href="../local-llm-setup/">Local LLM Setup</a><span>Two isolated local LLM workloads on one 8 GB GPU, behind an authenticated per-user LAN gateway.</span></li><li><a href="../enhancement-spec-generator/">Enhancement Spec Generator</a><span>A /spec Claude Code plugin: brain dump in, validated enhancement-specification .docx out.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../enterprise-knowledge-platform/">← Enterprise Knowledge Platform</a><a rel="next" href="../blns-sanctions-screening-rag/">BLNS: Sanctions Screening R&amp;D →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">

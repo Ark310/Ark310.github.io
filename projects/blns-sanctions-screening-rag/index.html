@@ -35,7 +35,7 @@
   <ul>
     <li><a href="../../" title="Home"><span class="ico" aria-hidden="true">🏠</span><span class="lbl">Home</span></a></li>
     <li><a href="../../journey/" title="Journey"><span class="ico" aria-hidden="true">🧭</span><span class="lbl">Journey</span></a></li>
-    <li><a href="../../projects/" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
+    <li><a href="../" title="Projects"><span class="ico" aria-hidden="true">🗂️</span><span class="lbl">Projects</span></a></li>
     <li><a href="../../skills/" title="Skills"><span class="ico" aria-hidden="true">🧠</span><span class="lbl">Skills</span></a></li>
     <li><a href="../../certifications/" title="Certifications"><span class="ico" aria-hidden="true">📜</span><span class="lbl">Certifications</span></a></li>
     <li><a href="../../experience/" title="Experience"><span class="ico" aria-hidden="true">💼</span><span class="lbl">Experience</span></a></li>
@@ -45,7 +45,26 @@
 </nav>
 <div id="scrim" class="scrim" hidden></div>
 <main id="main" tabindex="-1">
-<section class="section"><h1>BLNS: Sanctions Screening R&amp;D</h1></section>
+<article class="project" data-repo="blns-sanctions-screening-rag">
+<header class="section project-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Projects</a> <span aria-hidden="true">›</span> <span>BLNS: Sanctions Screening R&amp;D</span></nav>
+  <p class="eyebrow">🤖 AI &amp; Developer Tools</p>
+  <h1>BLNS: Sanctions Screening R&amp;D <small class="note">(the RAG R&amp;D that became ClearScreen)</small></h1>
+  <p class="lead">The RAG R&amp;D that became ClearScreen: fine-tune → RAG → deterministic gates → fact-checked AI review, with measured results at every step.</p>
+  <p class="meta">Jul 2026 – Oct 2026 · 727 tests · 168 commits</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Ollama</span><span class="chip">Groq</span><span class="chip">ChromaDB</span><span class="chip">SQLite</span><span class="chip">rapidfuzz</span><span class="chip">.NET 8</span></div>
+  <p class="cta"><a class="btn btn-primary" href="https://github.com/Ark310/blns-sanctions-screening-rag" rel="noopener">View on GitHub ↗</a></p>
+</header>
+<section class="section">
+  <h2>💡 Why I built it</h2>
+  <p>Screening engines return mostly false-positive name matches, and every one still has to be adjudicated by a compliance analyst. The data is confidential, so the first design kept everything on one machine, and every later change had to prove itself with measured tests.</p>
+  <h2>📈 Impact</h2>
+  <ul class="impact"><li>Turns a manual queue into an advisory pipeline that recommends FLAG, REVIEW or CLEAR with cited precedents from about 1,271 historical analyst decisions. The analyst always decides.</li><li>The original pipeline runs entirely on one Windows machine with an 8 GB consumer GPU, with no cloud calls.</li><li>Safety gates make sure a weak match is never auto-cleared and a failure on one alert never sinks a batch.</li><li>Pivoted from a QLoRA fine-tune that hallucinated audit claims to a grounded RAG + deterministic-scoring design, which scored 48/50 on the constructed evaluation set.</li><li>Three more months of measured iterations after the RAG pivot (0.27 s/row deterministic gates, 84% leave-one-out agreement, a 6-model bake-off) became <a href="https://github.com/Ark310/clearscreen" rel="noopener">ClearScreen</a>, its production-ready version.</li></ul>
+  <div class="chips"><span class="chip chip-metric">48/50 on eval set</span><span class="chip chip-metric">0.27 s/row gates</span><span class="chip chip-metric">727 tests</span><span class="chip chip-metric">→ ClearScreen</span></div>
+</section>
+<section class="section"><h2>Related projects</h2><ul class="related"><li><a href="../clearscreen/">ClearScreen</a><span>The production-ready version of my BLNS sanctions-screening RAG R&amp;D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python, on AWS EC2 behind Cloudflare.</span></li><li><a href="../blns-api-bridge/">BLNS API Bridge</a><span>.NET 8 / IIS reverse proxy that exposed the localhost-only screening engine through a route allow-list and constant-time key check.</span></li><li><a href="../local-llm-setup/">Local LLM Setup</a><span>Two isolated local LLM workloads on one 8 GB GPU, behind an authenticated per-user LAN gateway.</span></li></ul></section>
+<nav class="prevnext section" aria-label="More projects"><a rel="prev" href="../knowledge-base-assistant/">← Knowledge Base Assistant</a><a rel="next" href="../blns-api-bridge/">BLNS API Bridge →</a></nav>
+</article>
 </main>
 </div>
 <footer class="foot">
