@@ -1,0 +1,5 @@
+# Files a release archive (git archive) leaves out: the site serves none of them.
+.gitattributes export-ignore
+.gitignore export-ignore
+.nojekyll export-ignore
+tests/ export-ignore

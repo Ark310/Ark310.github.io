@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 (2026-11-27)
+
+Ready to be self-hosted.
+
+- Every page carries a Content-Security-Policy and a version marker, so a deploy can check it is serving the right release.
+- New `/.well-known/security.txt` with a contact address for security reports.
+- Repo-only files (tests, `.gitignore`, `.nojekyll`) are left out of release archives.
+
 ## 2.0.0 (2026-11-27)
 
 The one-page site becomes a multi-page site.
