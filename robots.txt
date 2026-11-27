@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ark310.github.io/sitemap.xml
