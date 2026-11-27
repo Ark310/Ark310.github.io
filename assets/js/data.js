@@ -2947,6 +2947,7 @@ window.SHOWCASE = {
    {
     "id": "itpc",
     "company": "Datasoft Global Technologies",
+    "confidentialProjects": true,
     "team": "Fintech software services",
     "title": "IT Project Coordinator",
     "start": "2025-11",
