@@ -41,6 +41,11 @@
    "local-llm-setup"
   ],
   "cards": {
+   "home": {
+    "problem": "Analysts kept re-clearing the same false-positive sanctions alerts, already cleared before with a written reason.",
+    "stat": "9 releases in 9 days",
+    "statLabel": "in production with clients on AWS EC2, behind Cloudflare"
+   },
    "hub": {
     "tagline": "The production-ready version of my BLNS sanctions-screening RAG R&D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python.",
     "highlight": "In production with clients: repeat and clear non-match alerts are cleared automatically and everything uncertain goes to an analyst. 9 releases in 9 days.",
@@ -124,6 +129,11 @@
    "video-transcriber"
   ],
   "cards": {
+   "home": {
+    "problem": "Support answers about a complex financial product depended on whoever remembered them, and generic AI sounded sure even when it was wrong.",
+    "stat": "1,743 articles verified",
+    "statLabel": "0 missing in the final audit, and every answer cites its source byte for byte"
+   },
    "hub": {
     "tagline": "Verified ingestion → pgvector hybrid retrieval → Assistant plus independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).",
     "highlight": "Two working POCs (documentation gap analysis and verified Q&A) through 20+ releases, each with a verification ledger.",
@@ -1236,6 +1246,11 @@
    "incident-report-scraper"
   ],
   "cards": {
+   "home": {
+    "problem": "Four reporting tools meant four windows, four sign-ins and 30-second authenticator codes typed again and again.",
+    "stat": "4 apps → 1",
+    "statLabel": "one install and one 2FA sign-in per launch"
+   },
    "hub": {
     "highlight": "One install and one sign-in per launch instead of four, golden-tested to calculate exactly as the originals did.",
     "stack": [

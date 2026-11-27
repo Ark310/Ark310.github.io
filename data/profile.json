@@ -25,6 +25,60 @@
    "clearscreen",
    "enterprise-knowledge-platform",
    "reporting-tools-suite"
+  ],
+  "openTo": "Open to IT support, systems, automation and AI-enablement roles.",
+  "typed": [
+   "IT Support & Systems",
+   "Automation Builder",
+   "Building with AI",
+   "Apple Certified Support Technician"
+  ],
+  "pillars": [
+   {
+    "id": "ai",
+    "title": "AI",
+    "categories": [
+     "ai",
+     "experimental"
+    ],
+    "blurb": "Grounded RAG and AI review that cite their sources and are fact-checked by code, from a local GPU to a production API.",
+    "chips": [
+     "RAG Pipelines",
+     "pgvector / HNSW",
+     "Claude Code"
+    ]
+   },
+   {
+    "id": "automation",
+    "title": "Automation & Reporting",
+    "categories": [
+     "automation",
+     "reporting"
+    ],
+    "blurb": "Desktop and browser automation that turns repetitive tickets and reports into one click, tested against the originals.",
+    "chips": [
+     "Python",
+     "Playwright",
+     "Power Automate (cloud)"
+    ]
+   },
+   {
+    "id": "systems",
+    "title": "IT Support & Systems",
+    "categories": [
+     "systems",
+     "security",
+     "docs",
+     "web"
+    ],
+    "experienceLink": true,
+    "blurb": "Tier 1/2 support for 250+ users and 1,000+ SLA tickets, plus the systems, security and documentation work behind it.",
+    "chips": [
+     "Tier 1/2 Support",
+     "macOS Support & Administration",
+     "Microsoft Entra ID (Azure AD)"
+    ]
+   }
   ]
  }
 }

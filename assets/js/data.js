@@ -42,6 +42,11 @@ window.SHOWCASE = {
     "local-llm-setup"
    ],
    "cards": {
+    "home": {
+     "problem": "Analysts kept re-clearing the same false-positive sanctions alerts, already cleared before with a written reason.",
+     "stat": "9 releases in 9 days",
+     "statLabel": "in production with clients on AWS EC2, behind Cloudflare"
+    },
     "hub": {
      "tagline": "The production-ready version of my BLNS sanctions-screening RAG R&D: a client-facing API with deterministic match scoring, similar-case search and a per-record AI review fact-checked by Python.",
      "highlight": "In production with clients: repeat and clear non-match alerts are cleared automatically and everything uncertain goes to an analyst. 9 releases in 9 days.",
@@ -125,6 +130,11 @@ window.SHOWCASE = {
     "video-transcriber"
    ],
    "cards": {
+    "home": {
+     "problem": "Support answers about a complex financial product depended on whoever remembered them, and generic AI sounded sure even when it was wrong.",
+     "stat": "1,743 articles verified",
+     "statLabel": "0 missing in the final audit, and every answer cites its source byte for byte"
+    },
     "hub": {
      "tagline": "Verified ingestion → pgvector hybrid retrieval → Assistant plus independent Verifier with byte-exact citations, plus the enterprise platform design (portal, SSO, ReadMe.io).",
      "highlight": "Two working POCs (documentation gap analysis and verified Q&A) through 20+ releases, each with a verification ledger.",
@@ -1237,6 +1247,11 @@ window.SHOWCASE = {
     "incident-report-scraper"
    ],
    "cards": {
+    "home": {
+     "problem": "Four reporting tools meant four windows, four sign-ins and 30-second authenticator codes typed again and again.",
+     "stat": "4 apps → 1",
+     "statLabel": "one install and one 2FA sign-in per launch"
+    },
     "hub": {
      "highlight": "One install and one sign-in per launch instead of four, golden-tested to calculate exactly as the originals did.",
      "stack": [
@@ -3725,6 +3740,60 @@ window.SHOWCASE = {
     "clearscreen",
     "enterprise-knowledge-platform",
     "reporting-tools-suite"
+   ],
+   "openTo": "Open to IT support, systems, automation and AI-enablement roles.",
+   "typed": [
+    "IT Support & Systems",
+    "Automation Builder",
+    "Building with AI",
+    "Apple Certified Support Technician"
+   ],
+   "pillars": [
+    {
+     "id": "ai",
+     "title": "AI",
+     "categories": [
+      "ai",
+      "experimental"
+     ],
+     "blurb": "Grounded RAG and AI review that cite their sources and are fact-checked by code, from a local GPU to a production API.",
+     "chips": [
+      "RAG Pipelines",
+      "pgvector / HNSW",
+      "Claude Code"
+     ]
+    },
+    {
+     "id": "automation",
+     "title": "Automation & Reporting",
+     "categories": [
+      "automation",
+      "reporting"
+     ],
+     "blurb": "Desktop and browser automation that turns repetitive tickets and reports into one click, tested against the originals.",
+     "chips": [
+      "Python",
+      "Playwright",
+      "Power Automate (cloud)"
+     ]
+    },
+    {
+     "id": "systems",
+     "title": "IT Support & Systems",
+     "categories": [
+      "systems",
+      "security",
+      "docs",
+      "web"
+     ],
+     "experienceLink": true,
+     "blurb": "Tier 1/2 support for 250+ users and 1,000+ SLA tickets, plus the systems, security and documentation work behind it.",
+     "chips": [
+      "Tier 1/2 Support",
+      "macOS Support & Administration",
+      "Microsoft Entra ID (Azure AD)"
+     ]
+    }
    ]
   }
  }
