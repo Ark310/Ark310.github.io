@@ -338,19 +338,12 @@ function initCountUp() {
   });
 }
 
-function initReveal() {
-  const els = $$('.reveal');
-  if (!els.length || reduceMotion() || !('IntersectionObserver' in window)) return;
-  els.forEach(el => el.classList.add('pre'));
-  onceVisible(els, el => el.classList.add('in'));
-}
-
 function init() {
   const d = globalThis.SHOWCASE;
   const ok = d && Array.isArray(d.projects) && d.projects.length;
   const root = document.body.dataset.root || '';
   initFileLinks(); initTheme(); initMenu(); initTerminal(ok ? d : null, root);
-  initSkills(ok ? d : null, root); initProjects(); initTyped(); initCountUp(); initReveal();
+  initSkills(ok ? d : null, root); initProjects(); initTyped(); initCountUp();
 }
 
 NS.init = init;
