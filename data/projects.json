@@ -246,7 +246,7 @@
   "metrics": [
    "48/50 on eval set",
    "0.27 s/row gates",
-   "715 tests",
+   "727 tests",
    "→ ClearScreen"
   ],
   "stack": [
@@ -266,7 +266,7 @@
    "start": "2026-07",
    "end": "2026-10"
   },
-  "tests": 715,
+  "tests": 727,
   "commits": 168,
   "related": [
    "clearscreen",
@@ -308,7 +308,7 @@
     "FastAPI",
     ".NET 8",
     "RTX 5060 Ti 8 GB",
-    "pytest (715 passing)"
+    "pytest (727 tests)"
    ]
   }
  },

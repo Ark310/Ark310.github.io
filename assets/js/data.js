@@ -247,7 +247,7 @@ window.SHOWCASE = {
    "metrics": [
     "48/50 on eval set",
     "0.27 s/row gates",
-    "715 tests",
+    "727 tests",
     "→ ClearScreen"
    ],
    "stack": [
@@ -267,7 +267,7 @@ window.SHOWCASE = {
     "start": "2026-07",
     "end": "2026-10"
    },
-   "tests": 715,
+   "tests": 727,
    "commits": 168,
    "related": [
     "clearscreen",
@@ -309,7 +309,7 @@ window.SHOWCASE = {
      "FastAPI",
      ".NET 8",
      "RTX 5060 Ti 8 GB",
-     "pytest (715 passing)"
+     "pytest (727 tests)"
     ]
    }
   },
@@ -3709,7 +3709,7 @@ window.SHOWCASE = {
   "stats": {
    "repos": 40,
    "commits": 1332,
-   "tests": 6805
+   "tests": 6817
   },
   "profileFeatured": [
    "clearscreen",
