@@ -1,14 +1,13 @@
-// Site behaviour. Classic script (works from file://); pure helpers are exported on
-// globalThis.Showcase for the Node tests, and init() only runs when a DOM exists.
+// Site behaviour. The pages are static HTML; this only adds the menu, theme, terminal,
+// filters, skill look-ups and motion. Classic script (works from file://); pure helpers
+// are exported on globalThis.Showcase for the Node tests, and init() only runs with a DOM.
 (function () {
 const NS = (globalThis.Showcase = globalThis.Showcase || {});
-const GH = 'https://github.com/Ark310/';
-const CERT_THUMBS = 'assets/certs/';
-const CERT_PAGE = 'https://github.com/Ark310/portfolio/blob/main/certifications/';
 const CATEGORY_LABELS = {
   ai: 'AI & Dev Tools', automation: 'Automation', reporting: 'Reporting', docs: 'Docs & Specs',
   systems: 'Systems', security: 'Security', experimental: 'Experimental', web: 'Web',
 };
+const DESKTOP = '(min-width: 1024px)';
 
 // ---------- pure helpers (unit-tested) ----------
 
@@ -37,9 +36,18 @@ function skillUsage(skills, projects, experience, skillName) {
   return { roles, projects: projects.filter(p => cats.includes(p.category)).map(p => p.repo) };
 }
 
-// "a **b** c" -> [{text:'a ',bold:false},{text:'b',bold:true},{text:' c',bold:false}]
+// "a **b** [c](https://x)" -> text, bold and link parts; only https links become links.
 function inlineParts(text) {
-  return text.split(/\*\*(.+?)\*\*/).map((t, i) => ({ text: t, bold: i % 2 === 1 })).filter(p => p.text);
+  const out = [];
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+  let pos = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > pos) out.push({ text: text.slice(pos, m.index), bold: false });
+    out.push(m[1] !== undefined ? { text: m[1], bold: true } : { text: m[2], bold: false, href: m[3] });
+    pos = re.lastIndex;
+  }
+  if (pos < text.length) out.push({ text: text.slice(pos), bold: false });
+  return out.filter(p => p.text);
 }
 
 // 3496 -> '3,400' (round down to the hundred so the '+' stays true)
@@ -47,7 +55,7 @@ function roundDown(n) {
   return (Math.floor(n / 100) * 100).toLocaleString('en');
 }
 
-// Children may be nested arrays (e.g. [heading, list] per theme); flatten fully and drop null/false.
+// Children may be nested arrays; flatten fully and drop null/false.
 function kids(children) {
   return children.flat(Infinity).filter(c => c != null && c !== false);
 }
@@ -58,15 +66,77 @@ function monthLabel(ym) {
   return new Date(y, m - 1, 1).toLocaleString('en', { month: 'short', year: 'numeric' });
 }
 
-// The profile's featured projects, in order (the profile, hub and this timeline share one list).
+// The profile's featured projects, in order (the profile, hub and journey share one list).
 function showcaseProjects(d) {
   const by = new Map(d.projects.map(p => [p.repo, p]));
   return ((d.profile || {}).profileFeatured || []).map(r => by.get(r)).filter(Boolean);
 }
 
-Object.assign(NS, { showcaseProjects, filterProjects, shouldToggleTerminal, skillUsage, inlineParts, monthLabel, roundDown, kids, CATEGORY_LABELS });
+// Side menu state: the desktop rail can collapse; below 1024 px the menu is a drawer.
+function menuReducer(state, action) {
+  switch (action) {
+    case 'toggleCollapse': return { ...state, collapsed: !state.collapsed };
+    case 'openDrawer': return { ...state, drawerOpen: true };
+    case 'closeDrawer':
+    case 'resizeDesktop': return { ...state, drawerOpen: false };
+    default: return state;
+  }
+}
+
+// Next element to focus when Tab (or Shift+Tab) is pressed inside an open drawer.
+function trapFocus(items, current, shift) {
+  if (!items.length) return null;
+  const i = items.indexOf(current);
+  if (i < 0) return items[0];
+  return items[(i + (shift ? items.length - 1 : 1)) % items.length];
+}
+
+// On file:// a folder link opens a directory listing, so point it at the folder's index.html.
+function fileHref(href, protocol) {
+  if (protocol !== 'file:' || /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return href;
+  const cut = href.search(/[?#]/);
+  const path = cut < 0 ? href : href.slice(0, cut);
+  const rest = cut < 0 ? '' : href.slice(cut);
+  return path.endsWith('/') ? `${path}index.html${rest}` : href;
+}
+
+// '?cat=experimental,ai' -> ['ai', 'experimental'] (known ones only, in known order)
+function parseCats(search, known) {
+  const raw = new URLSearchParams(search || '').get('cat') || '';
+  const want = new Set(raw.split(',').map(s => s.trim().toLowerCase()));
+  return known.filter(c => want.has(c));
+}
+
+function matchCard(card, cats, query) {
+  if (cats.length && !cats.includes(card.cat)) return false;
+  const q = (query || '').trim().toLowerCase();
+  return !q || card.search.includes(q);
+}
+
+// The text a counting-up number shows at progress t (0..1): '1,300+' at 0.5 -> '650+'.
+function countFrame(finalText, t) {
+  const m = /^(\D*)([\d,]+)(.*)$/.exec(finalText);
+  if (!m) return finalText;
+  const k = Math.min(1, Math.max(0, t));
+  if (k === 1) return finalText;
+  const n = Math.round(Number(m[2].replace(/,/g, '')) * k);
+  return `${m[1]}${n.toLocaleString('en')}${m[3]}`;
+}
+
+Object.assign(NS, {
+  showcaseProjects, filterProjects, shouldToggleTerminal, skillUsage, inlineParts, monthLabel, roundDown, kids,
+  menuReducer, trapFocus, fileHref, parseCats, matchCard, countFrame, CATEGORY_LABELS,
+});
 
 // ---------- DOM ----------
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (_) { /* storage blocked */ } },
+};
 
 function h(tag, props, ...children) {
   const el = document.createElement(tag);
@@ -81,168 +151,79 @@ function h(tag, props, ...children) {
   return el;
 }
 
-function rich(text) {
-  return inlineParts(text).map(p => (p.bold ? h('strong', { text: p.text }) : document.createTextNode(p.text)));
-}
-
-function renderHero(d) {
-  const lines = ['IT Support & Systems', 'Automation Builder', 'Building with AI', 'Apple Certified Support Technician'];
-  const typed = document.getElementById('typed');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { typed.textContent = lines[0]; }
-  else {
-    let li = 0, ci = 0, del = false;
-    const tick = () => {
-      const w = lines[li];
-      ci += del ? -1 : 1;
-      typed.textContent = w.slice(0, ci);
-      let wait = del ? 35 : 70;
-      if (!del && ci === w.length) { del = true; wait = 1600; }
-      else if (del && ci === 0) { del = false; li = (li + 1) % lines.length; wait = 300; }
-      setTimeout(tick, wait);
-    };
-    tick();
-  }
-  document.getElementById('positioning').textContent = d.profile.positioning;
-  const s = d.profile.stats;
-  const stats = [
-    ['1,000+', 'SLA tickets managed'], ['250+', 'users supported'], [String(s.repos), 'project repos'],
-    [`${roundDown(s.commits)}+`, 'commits in 2026'], [`${roundDown(s.tests)}+`, 'passing tests'],
-    [String(d.certs.filter(c => c.status !== 'in-progress').length), 'credentials'],
-  ];
-  document.getElementById('stats').replaceChildren(...stats.map(([v, l]) => h('div', { class: 'stat' }, h('b', { text: v }), h('span', { text: l }))));
-}
-
-function renderJourney(d) {
-  const items = [];
-  for (const r of d.experience.roles) items.push({ date: r.start, kind: 'role', title: `${r.title} · ${r.company}`, sub: `${monthLabel(r.start)} – ${monthLabel(r.end)} · ${r.city}`, body: r.context });
-  for (const c of d.certs.filter(c => c.date)) items.push({ date: c.date.slice(0, 7), kind: 'cert', title: c.name, sub: `${c.issuer} · ${monthLabel(c.date.slice(0, 7))}` });
-  items.push({ date: d.experience.education.graduated, kind: 'edu', title: `${d.experience.education.degree}`, sub: `${d.experience.education.school} · ${monthLabel(d.experience.education.graduated)}` });
-  for (const p of showcaseProjects(d)) items.push({ date: p.dates.start, kind: 'project', title: p.title, sub: `Project · ${monthLabel(p.dates.start)}`, body: p.tagline, repo: p.repo });
-  items.sort((a, b) => b.date.localeCompare(a.date));
-  const icon = { role: '💼', cert: '📜', edu: '🎓', project: '🚀' };
-  document.getElementById('journey-list').replaceChildren(...items.map(it =>
-    h('li', { class: `tl tl-${it.kind}` },
-      h('span', { class: 'tl-dot', 'aria-hidden': 'true', text: icon[it.kind] }),
-      h('div', { class: 'tl-card' },
-        h('strong', { text: it.title }), h('small', { text: it.sub }),
-        it.body ? h('p', { text: it.body }) : null,
-        it.repo ? h('a', { href: GH + it.repo, target: '_blank', rel: 'noopener', text: 'View on GitHub →' }) : null))));
-}
-
-function projectCard(p, open) {
-  return h('article', { class: 'card' },
-    h('span', { class: 'card-cat', text: CATEGORY_LABELS[p.category] + (p.fork ? ' · fork' : '') }),
-    h('h3', {}, h('button', { class: 'card-link', type: 'button', onclick: () => open(p), 'aria-haspopup': 'dialog' }, p.title)),
-    h('p', { text: p.tagline }),
-    h('div', { class: 'chips' }, p.metrics.slice(0, 3).map(m => h('span', { class: 'chip chip-metric', text: m }))),
-    h('div', { class: 'chips' }, p.stack.slice(0, 4).map(s => h('span', { class: 'chip', text: s }))));
-}
-
-function renderProjects(d) {
-  const state = { category: 'all', query: '' };
-  const grid = document.getElementById('project-grid');
-  const count = document.getElementById('project-count');
-  const dlg = document.getElementById('project-dialog');
-  const open = (p) => {
-    dlg.querySelector('.dlg-body').replaceChildren(
-      h('span', { class: 'card-cat', text: CATEGORY_LABELS[p.category] + (p.fork ? ` · fork of ${p.upstream}` : '') }),
-      h('h3', { id: 'dlg-title', text: p.title }),
-      h('p', { class: 'lead', text: p.tagline }),
-      h('h4', { text: '💡 Why I built it' }), h('p', { text: p.why }),
-      h('h4', { text: '📈 Impact' }), h('ul', {}, p.impact.map(i => h('li', { text: i }))),
-      h('div', { class: 'chips' }, p.metrics.map(m => h('span', { class: 'chip chip-metric', text: m }))),
-      h('div', { class: 'chips' }, p.stack.map(s => h('span', { class: 'chip', text: s }))),
-      h('a', { class: 'btn btn-primary', href: GH + p.repo, target: '_blank', rel: 'noopener', text: 'Open on GitHub ↗' }));
-    dlg.showModal();
-  };
-  dlg.querySelector('.dlg-close').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  const draw = () => {
-    const list = filterProjects(d.projects, state);
-    grid.replaceChildren(...(list.length ? list.map(p => projectCard(p, open)) : [h('p', { class: 'empty', text: 'No projects match. Try another word.' })]));
-    count.textContent = `${list.length} of ${d.projects.length} projects`;
-  };
-  const cats = ['all', ...Object.keys(CATEGORY_LABELS).filter(c => d.projects.some(p => p.category === c))];
-  const chipBar = document.getElementById('project-filters');
-  chipBar.replaceChildren(...cats.map(c => h('button', {
-    class: 'filter', type: 'button', 'aria-pressed': String(c === 'all'), 'data-cat': c,
-    onclick: (e) => { state.category = c; chipBar.querySelectorAll('.filter').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); draw(); },
-  }, c === 'all' ? `All (${d.projects.length})` : `${CATEGORY_LABELS[c]} (${d.projects.filter(p => p.category === c).length})`)));
-  document.getElementById('project-search').addEventListener('input', (e) => { state.query = e.target.value; draw(); });
-  draw();
-}
-
-function renderSkills(d) {
-  const groups = document.getElementById('skill-groups');
-  const panel = document.getElementById('skill-usage');
-  const show = (name, btn) => {
-    groups.querySelectorAll('.skill').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    const u = skillUsage(d.skills, d.projects, d.experience, name);
-    const repos = u.projects.slice(0, 8);
-    panel.replaceChildren(...kids([
-      h('h4', { text: name }),
-      u.roles.length ? h('p', {}, h('b', { text: 'Used in: ' }), u.roles.join(' · ')) : h('p', { text: 'From certifications, coursework and personal projects.' }),
-      repos.length ? h('p', {}, h('b', { text: 'Projects: ' }), ...repos.flatMap((r, i) => [i ? ' · ' : '', h('a', { href: GH + r, target: '_blank', rel: 'noopener', text: r })]), u.projects.length > 8 ? ` +${u.projects.length - 8} more` : '') : null]));
-  };
-  groups.replaceChildren(...d.skills.groups.map(g => h('div', { class: 'skill-group' },
-    h('h3', { text: `${g.icon} ${g.name}` }),
-    h('div', { class: 'chips' }, g.skills.map(s => h('button', { class: 'chip skill', type: 'button', 'aria-pressed': 'false', onclick: (e) => show(s.name, e.currentTarget) }, s.name))))));
-}
-
-function renderCerts(d) {
-  const grid = document.getElementById('cert-grid');
-  const toggle = document.getElementById('cert-toggle');
-  let all = false;
-  const draw = () => {
-    const list = all ? d.certs : d.certs.filter(c => c.key);
-    grid.replaceChildren(...list.map(c => h('a', {
-      class: `cert ${c.status}`, href: c.verify || (c.file ? CERT_PAGE + c.file : '#certs'), target: c.file || c.verify ? '_blank' : null, rel: 'noopener',
-    },
-      c.thumb ? h('img', { src: CERT_THUMBS + c.thumb.replace('thumbnails/', ''), alt: '', loading: 'lazy', width: '330', height: '255' }) : h('div', { class: 'cert-ph', text: c.status === 'in-progress' ? '📚' : '📜' }),
-      h('strong', { text: c.name }),
-      h('small', { text: `${c.issuer}${c.date ? ' · ' + monthLabel(c.date.slice(0, 7)) : ''}${c.status === 'in-progress' ? ' · in progress' : ''}${c.status === 'file-coming-soon' ? ' · file coming soon' : ''}` }))));
-    toggle.textContent = all ? 'Show highlights' : 'Show all certifications';
-  };
-  toggle.addEventListener('click', () => { all = !all; draw(); });
-  draw();
-}
-
-function renderExperience(d) {
-  document.getElementById('exp-highlights').replaceChildren(...d.experience.highlights.map(x => h('div', { class: 'stat' }, h('b', { text: x.value }), h('span', { text: x.label }))));
-  document.getElementById('exp-list').replaceChildren(...d.experience.roles.map((r, i) => h('details', { class: 'role', open: i === 0 },
-    h('summary', {}, h('span', { class: 'role-title', text: `${r.title} · ${r.company}` }), h('span', { class: 'role-when', text: `${monthLabel(r.start)} – ${monthLabel(r.end)} · ${r.city}` })),
-    h('p', { class: 'lead', text: r.context }),
-    r.themes.map(t => [h('h4', { text: t.name }), h('ul', {}, t.bullets.map(b => h('li', {}, rich(b))))]),
-    h('div', { class: 'chips' }, r.tools.map(x => h('span', { class: 'chip', text: x }))))));
+function link(href, text) {
+  return h('a', { href: fileHref(href, location.protocol), text });
 }
 
 function initTheme() {
   const root = document.documentElement;
-  const btn = document.getElementById('theme-toggle');
-  let saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (_) { /* storage blocked */ }
-  if (saved) root.dataset.theme = saved;
+  const btn = $('#theme-toggle');
+  if (!btn) return;
   btn.addEventListener('click', () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (_) { /* ignore */ }
+    store.set('theme', root.dataset.theme);
   });
 }
 
-function initTerminal(d) {
-  const term = NS.createTerminal(d);
-  const box = document.getElementById('terminal');
-  const out = document.getElementById('term-out');
-  const input = document.getElementById('term-input');
+function initMenu() {
+  const menu = $('#menu'), openBtn = $('#menu-open'), collapse = $('#menu-collapse'), scrim = $('#scrim');
+  if (!menu || !openBtn) return;
+  const desktop = window.matchMedia(DESKTOP);
+  let state = { collapsed: store.get('menu-collapsed') === '1', drawerOpen: false };
+  const outside = () => $$('main, footer.foot, header.nav .brand, header.nav .nav-actions');
+  const apply = (focus) => {
+    document.body.classList.toggle('menu-collapsed', state.collapsed);
+    document.body.classList.toggle('drawer-open', state.drawerOpen);
+    if (collapse) {
+      collapse.setAttribute('aria-pressed', String(state.collapsed));
+      collapse.setAttribute('aria-label', state.collapsed ? 'Expand menu' : 'Collapse menu');
+    }
+    openBtn.setAttribute('aria-expanded', String(state.drawerOpen));
+    openBtn.setAttribute('aria-label', state.drawerOpen ? 'Close menu' : 'Open menu');
+    scrim.hidden = !state.drawerOpen;
+    for (const el of outside()) el.inert = state.drawerOpen;
+    if (focus === 'menu') ($('a', menu) || menu).focus();
+    if (focus === 'button') openBtn.focus();
+  };
+  const go = (action, focus) => { state = menuReducer(state, action); apply(focus); };
+  if (collapse) {
+    collapse.hidden = false;
+    collapse.addEventListener('click', () => { go('toggleCollapse'); store.set('menu-collapsed', state.collapsed ? '1' : '0'); });
+  }
+  openBtn.addEventListener('click', () => (state.drawerOpen ? go('closeDrawer', 'button') : go('openDrawer', 'menu')));
+  scrim.addEventListener('click', () => go('closeDrawer', 'button'));
+  document.addEventListener('keydown', (e) => {
+    if (!state.drawerOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); go('closeDrawer', 'button'); }
+    else if (e.key === 'Tab') {
+      const items = [openBtn, ...$$('a, button', menu).filter(el => el.offsetParent !== null)];
+      const next = trapFocus(items, document.activeElement, e.shiftKey);
+      if (next) { e.preventDefault(); next.focus(); }
+    }
+  });
+  desktop.addEventListener('change', (e) => { if (e.matches && state.drawerOpen) go('resizeDesktop'); });
+  apply();
+}
+
+function initFileLinks() {
+  if (location.protocol !== 'file:') return;
+  for (const a of $$('a[href]')) a.setAttribute('href', fileHref(a.getAttribute('href'), 'file:'));
+}
+
+function initTerminal(d, root) {
+  const box = $('#terminal'), out = $('#term-out'), input = $('#term-input'), opener = $('#term-open');
+  if (!box || !d || !NS.createTerminal) { if (opener) opener.hidden = true; return; }
+  const term = NS.createTerminal(d, { root });
   const history = []; let hi = 0;
   const print = (lines, cls) => { for (const l of lines) out.append(h('div', { class: cls || '', text: l })); out.scrollTop = out.scrollHeight; };
   const openTerm = () => { box.hidden = false; input.focus(); if (!out.childElementCount) print([`Welcome, visitor. Type 'help' to look around.`], 'muted'); };
-  const closeTerm = () => { box.hidden = true; document.getElementById('term-open').focus(); };
-  document.getElementById('term-open').addEventListener('click', () => (box.hidden ? openTerm() : closeTerm()));
-  document.getElementById('term-close').addEventListener('click', closeTerm);
+  const closeTerm = () => { box.hidden = true; opener.focus(); };
+  opener.addEventListener('click', () => (box.hidden ? openTerm() : closeTerm()));
+  $('#term-close').addEventListener('click', closeTerm);
   document.addEventListener('keydown', (e) => {
-    if (shouldToggleTerminal(e, { dialogOpen: !!document.querySelector('dialog[open]') })) { e.preventDefault(); box.hidden ? openTerm() : closeTerm(); }
+    const drawer = document.body.classList.contains('drawer-open');
+    if (shouldToggleTerminal(e, { dialogOpen: drawer })) { e.preventDefault(); box.hidden ? openTerm() : closeTerm(); }
     else if (e.key === 'Escape' && !box.hidden) closeTerm();
   });
   input.addEventListener('keydown', (e) => {
@@ -252,27 +233,124 @@ function initTerminal(d) {
       print([`$ ${line}`], 'cmd');
       const res = term.run(line);
       print(res.out);
-      if (res.action?.type === 'clear') out.replaceChildren();
-      if (res.action?.type === 'exit') closeTerm();
-      if (res.action?.type === 'open') {
-        if (res.action.url.startsWith('#')) { closeTerm(); location.hash = res.action.url; }
-        else window.open(res.action.url, '_blank', 'noopener');
+      const act = res.action || {};
+      if (act.type === 'clear') out.replaceChildren();
+      if (act.type === 'exit') closeTerm();
+      if (act.type === 'open') {
+        if (/^https?:/.test(act.url)) window.open(act.url, '_blank', 'noopener');
+        else location.href = fileHref(act.url, location.protocol);
       }
     } else if (e.key === 'ArrowUp' && hi > 0) { hi -= 1; input.value = history[hi]; e.preventDefault(); }
     else if (e.key === 'ArrowDown') { hi = Math.min(history.length, hi + 1); input.value = history[hi] || ''; e.preventDefault(); }
   });
 }
 
+function initSkills(d, root) {
+  const panel = $('#skill-usage');
+  const chips = $$('.chip.skill[data-skill]');
+  if (!panel || !chips.length || !d) return;
+  const show = (btn) => {
+    chips.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const name = btn.dataset.skill;
+    const u = skillUsage(d.skills, d.projects, d.experience, name);
+    const repos = u.projects.slice(0, 8);
+    panel.hidden = false;
+    panel.replaceChildren(...kids([
+      h('h3', { text: name }),
+      u.roles.length ? h('p', {}, h('b', { text: 'Used in: ' }), u.roles.join(' · '))
+        : h('p', { text: 'From certifications, coursework and personal projects.' }),
+      repos.length ? h('p', {}, h('b', { text: 'Projects: ' }),
+        ...repos.flatMap((r, i) => [i ? ' · ' : '', link(`${root}projects/${r}/`, r)]),
+        u.projects.length > 8 ? ` +${u.projects.length - 8} more` : '') : null]));
+  };
+  chips.forEach(b => b.addEventListener('click', () => show(b)));
+}
+
+function initProjects() {
+  const grid = $('#project-grid'), bar = $('#project-filters'), search = $('#project-search');
+  if (!grid || !bar) return;
+  const cards = $$('.card', grid).map(el => ({ el, cat: el.dataset.cat, search: el.dataset.search || '' }));
+  const known = Object.keys(CATEGORY_LABELS).filter(c => cards.some(x => x.cat === c));
+  const state = { cats: parseCats(location.search, known), query: '' };
+  const count = $('#project-count'), empty = $('#project-empty');
+  const draw = () => {
+    let shown = 0;
+    for (const c of cards) { const ok = matchCard(c, state.cats, state.query); c.el.hidden = !ok; shown += ok ? 1 : 0; }
+    count.textContent = shown === cards.length ? `${cards.length} projects` : `${shown} of ${cards.length} projects`;
+    empty.hidden = shown > 0;
+    for (const b of $$('.filter', bar)) {
+      const c = b.dataset.cat;
+      b.setAttribute('aria-pressed', String(c === 'all' ? !state.cats.length : state.cats.includes(c)));
+    }
+    try {
+      history.replaceState(null, '', state.cats.length ? `?cat=${state.cats.join(',')}` : location.pathname);
+    } catch (_) { /* some file:// contexts refuse; the filter still works */ }
+  };
+  const toggle = (c) => {
+    if (c === 'all') state.cats = [];
+    else state.cats = state.cats.includes(c) ? state.cats.filter(x => x !== c) : known.filter(x => x === c || state.cats.includes(x));
+    draw();
+  };
+  bar.replaceChildren(
+    h('button', { class: 'filter', type: 'button', 'data-cat': 'all', onclick: () => toggle('all') }, `All (${cards.length})`),
+    ...known.map(c => h('button', { class: 'filter', type: 'button', 'data-cat': c, onclick: () => toggle(c) },
+      `${CATEGORY_LABELS[c]} (${cards.filter(x => x.cat === c).length})`)));
+  if (search) search.addEventListener('input', () => { state.query = search.value; draw(); });
+  draw();
+}
+
+function initTyped() {
+  const typed = $('#typed');
+  if (!typed || reduceMotion()) return;
+  const lines = (typed.dataset.lines || typed.textContent).split('|').filter(Boolean);
+  let li = 0, ci = lines[0].length, del = true;
+  const tick = () => {
+    const w = lines[li];
+    ci += del ? -1 : 1;
+    typed.textContent = w.slice(0, ci);
+    let wait = del ? 35 : 70;
+    if (!del && ci === w.length) { del = true; wait = 1600; }
+    else if (del && ci === 0) { del = false; li = (li + 1) % lines.length; wait = 300; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 1600);
+}
+
+function onceVisible(els, fn) {
+  if (!('IntersectionObserver' in window)) { els.forEach(fn); return; }
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); fn(en.target); }
+  }, { threshold: 0.2 });
+  els.forEach(el => io.observe(el));
+}
+
+function initCountUp() {
+  const nums = $$('.proof b[data-count]');
+  if (!nums.length || reduceMotion()) return;
+  onceVisible(nums, (el) => {
+    const final = el.dataset.count, t0 = performance.now(), ms = 900;
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / ms);
+      el.textContent = countFrame(final, 1 - Math.pow(1 - t, 3));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+function initReveal() {
+  const els = $$('.reveal');
+  if (!els.length || reduceMotion() || !('IntersectionObserver' in window)) return;
+  els.forEach(el => el.classList.add('pre'));
+  onceVisible(els, el => el.classList.add('in'));
+}
+
 function init() {
   const d = globalThis.SHOWCASE;
-  if (!d || !Array.isArray(d.projects) || !d.projects.length) {
-    document.querySelector('main').replaceChildren(h('p', { class: 'empty' },
-      'Portfolio data failed to load. See ', h('a', { href: 'https://github.com/Ark310/portfolio', text: 'github.com/Ark310/portfolio' }), '.'));
-    return;
-  }
-  initTheme();
-  renderHero(d); renderJourney(d); renderProjects(d); renderSkills(d); renderCerts(d); renderExperience(d); initTerminal(d);
-  document.getElementById('year').textContent = String(new Date().getFullYear());
+  const ok = d && Array.isArray(d.projects) && d.projects.length;
+  const root = document.body.dataset.root || '';
+  initFileLinks(); initTheme(); initMenu(); initTerminal(ok ? d : null, root);
+  initSkills(ok ? d : null, root); initProjects(); initTyped(); initCountUp(); initReveal();
 }
 
 NS.init = init;

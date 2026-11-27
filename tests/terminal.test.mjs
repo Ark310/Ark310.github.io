@@ -8,7 +8,11 @@ const data = { profile: { name: 'Abdul', headline: 'h', positioning: 'p', email:
 const t = createTerminal(data);
 test('help lists commands', () => assert.match(t.run('help').out.join('\n'), /projects/));
 test('projects filter', () => { const o = t.run('projects --ai').out.join('\n'); assert.match(o, /\ba\b/); assert.doesNotMatch(o, /\bb\b/); });
-test('open known repo', () => assert.equal(t.run('open a').action.url, 'https://github.com/Ark310/a'));
+test('open known repo goes to its project page', () => {
+  assert.equal(t.run('open a').action.url, 'projects/a/');
+  assert.equal(createTerminal(data, { root: '../../' }).run('open A').action.url, '../../projects/a/');
+});
+test('sudo hire-me goes to the contact page', () => assert.equal(createTerminal(data, { root: '../' }).run('sudo hire-me').action.url, '../contact/'));
 test('open unknown repo', () => assert.match(t.run('open zzz').out[0], /no such project/));
 test('unknown command', () => assert.match(t.run('rm -rf /').out[0], /command not found: rm/));
 test('blank line is harmless', () => assert.deepEqual(t.run('   ').out, []));
