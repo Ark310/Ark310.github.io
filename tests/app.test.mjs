@@ -1,12 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import '../assets/js/terminal.js';
 import '../assets/js/app.js';
-const { filterProjects, shouldToggleTerminal, skillUsage, inlineParts } = globalThis.Showcase;
+const { shouldToggleTerminal, skillUsage } = globalThis.Showcase;
 const P = [{ repo: 'a', title: 'KB', category: 'ai', tagline: 'rag', stack: ['Python'] },
            { repo: 'b', title: 'Rep', category: 'reporting', tagline: 'excel', stack: ['pandas'] }];
-test('filter by category', () => assert.deepEqual(filterProjects(P, { category: 'ai', query: '' }).map(p => p.repo), ['a']));
-test('filter by query in stack', () => assert.deepEqual(filterProjects(P, { category: 'all', query: 'PANDAS' }).map(p => p.repo), ['b']));
-test('empty query + all returns everything', () => assert.equal(filterProjects(P, { category: 'all', query: '  ' }).length, 2));
 test('tilde toggles on body', () => assert.equal(shouldToggleTerminal({ key: '~', target: { tagName: 'BODY' } }), true));
 test('backtick toggles on body', () => assert.equal(shouldToggleTerminal({ key: '`', target: { tagName: 'BODY' } }), true));
 test('tilde types inside input', () => assert.equal(shouldToggleTerminal({ key: '~', target: { tagName: 'INPUT' } }), false));
@@ -20,12 +17,6 @@ test('skill usage maps roles and projects', () => {
   assert.deepEqual(u.roles, ['BSC · York University']); assert.deepEqual(u.projects, ['b']);
 });
 test('unknown skill gives empty usage', () => assert.deepEqual(skillUsage({ groups: [] }, P, { roles: [] }, 'x'), { roles: [], projects: [] }));
-test('inlineParts splits **bold** without HTML', () => assert.deepEqual(
-  inlineParts('a **b** <c>'), [{ text: 'a ', bold: false }, { text: 'b', bold: true }, { text: ' <c>', bold: false }]));
-test('roundDown keeps the plus honest and adds separators', () => {
-  const { roundDown } = globalThis.Showcase;
-  assert.equal(roundDown(3496), '3,400'); assert.equal(roundDown(1059), '1,000'); assert.equal(roundDown(99), '0');
-});
 test('kids deep-flattens nested children and drops null/false', () => {
   const { kids } = globalThis.Showcase;
   assert.deepEqual(kids([['a', ['b', null]], false, [[['c']]], undefined, 0]), ['a', 'b', 'c', 0]);
@@ -34,13 +25,6 @@ test('tilde is ignored while a modal dialog is open', () =>
   assert.equal(shouldToggleTerminal({ key: '~', target: { tagName: 'BUTTON' } }, { dialogOpen: true }), false));
 test('tilde still toggles when no dialog is open', () =>
   assert.equal(shouldToggleTerminal({ key: '~', target: { tagName: 'BUTTON' } }, { dialogOpen: false }), true));
-test('showcaseProjects follows profile.profileFeatured order, ignoring unknown repos', () => {
-  const { showcaseProjects } = globalThis.Showcase;
-  assert.deepEqual(showcaseProjects({ projects: P, profile: { profileFeatured: ['b', 'ghost', 'a'] } }).map(p => p.repo), ['b', 'a']);
-  assert.deepEqual(showcaseProjects({ projects: P, profile: {} }), []);
-});
-
-// --- Stage 2: multi-page behaviour -------------------------------------------
 const S = globalThis.Showcase;
 test('menuReducer collapses, opens and closes the drawer', () => {
   const s0 = { collapsed: false, drawerOpen: false };
@@ -93,8 +77,8 @@ test('countFrame counts a number up and keeps its punctuation', () => {
   assert.equal(S.countFrame('40', -1), '0');
   assert.equal(S.countFrame('n/a', 0.5), 'n/a');
 });
-test('inlineParts links: https only', () => {
-  assert.deepEqual(inlineParts('see [CS](https://github.com/Ark310/clearscreen)'),
-    [{ text: 'see ', bold: false }, { text: 'CS', bold: false, href: 'https://github.com/Ark310/clearscreen' }]);
-  assert.deepEqual(inlineParts('[x](javascript:alert(1))'), [{ text: '[x](javascript:alert(1))', bold: false }]);
+test('Esc closes only the topmost panel', () => {
+  assert.equal(S.escTarget({ drawerOpen: true, termOpen: true }), 'drawer');
+  assert.equal(S.escTarget({ drawerOpen: false, termOpen: true }), 'terminal');
+  assert.equal(S.escTarget({ drawerOpen: false, termOpen: false }), null);
 });

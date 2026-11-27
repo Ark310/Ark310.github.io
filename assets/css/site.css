@@ -150,6 +150,7 @@ main { max-width: 1080px; padding: 0 clamp(16px, 4vw, 56px); min-width: 0; }
 .pillar p { margin: 0; color: var(--muted); }
 .pillar .pillar-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; margin-top: auto; }
 #pillars .usage { margin-top: 24px; position: static; }
+#pillars .usage:empty { min-height: 0; padding: 0; border: 0; box-shadow: none; margin: 0; }
 
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
@@ -191,6 +192,7 @@ main { max-width: 1080px; padding: 0 clamp(16px, 4vw, 56px); min-width: 0; }
 /* ---------- projects ---------- */
 .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+html:not(.js) .filters { display: none; }   /* the buttons need JS; without it every project is listed */
 .filter { font: 500 14px var(--font); min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; }
 .filter[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .search { flex: 1 1 220px; display: flex; justify-content: flex-end; }
@@ -232,11 +234,8 @@ main { max-width: 1080px; padding: 0 clamp(16px, 4vw, 56px); min-width: 0; }
 .usage p { margin: 4px 0; font-size: 15px; }
 .skill-groups { display: grid; gap: 12px; }
 .skill-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; background: var(--surface); }
-.skill-group summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; min-height: 32px; }
-.skill-group summary::-webkit-details-marker { display: none; }
-.skill-group summary h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
-.skill-group summary::after { content: "+"; font-weight: 700; color: var(--accent); }
-.skill-group[open] summary::after { content: "–"; }
+.skill-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.skill-head h2 { font-size: 18px; margin: 0; letter-spacing: -.01em; }
 .skill-group .chips { margin-top: 12px; }
 
 /* ---------- certs ---------- */

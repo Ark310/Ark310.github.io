@@ -3,22 +3,9 @@
 // are exported on globalThis.Showcase for the Node tests, and init() only runs with a DOM.
 (function () {
 const NS = (globalThis.Showcase = globalThis.Showcase || {});
-const CATEGORY_LABELS = {
-  ai: 'AI & Dev Tools', automation: 'Automation', reporting: 'Reporting', docs: 'Docs & Specs',
-  systems: 'Systems', security: 'Security', experimental: 'Experimental', web: 'Web',
-};
 const DESKTOP = '(min-width: 1024px)';
 
 // ---------- pure helpers (unit-tested) ----------
-
-function filterProjects(projects, { category, query }) {
-  const q = (query || '').trim().toLowerCase();
-  return projects.filter(p => {
-    if (category && category !== 'all' && p.category !== category) return false;
-    if (!q) return true;
-    return [p.title, p.tagline, p.repo, ...(p.stack || [])].join(' ').toLowerCase().includes(q);
-  });
-}
 
 function shouldToggleTerminal(e, ctx = {}) {
   if (!['~', '`'].includes(e.key)) return false;
@@ -36,40 +23,9 @@ function skillUsage(skills, projects, experience, skillName) {
   return { roles, projects: projects.filter(p => cats.includes(p.category)).map(p => p.repo) };
 }
 
-// "a **b** [c](https://x)" -> text, bold and link parts; only https links become links.
-function inlineParts(text) {
-  const out = [];
-  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
-  let pos = 0, m;
-  while ((m = re.exec(text))) {
-    if (m.index > pos) out.push({ text: text.slice(pos, m.index), bold: false });
-    out.push(m[1] !== undefined ? { text: m[1], bold: true } : { text: m[2], bold: false, href: m[3] });
-    pos = re.lastIndex;
-  }
-  if (pos < text.length) out.push({ text: text.slice(pos), bold: false });
-  return out.filter(p => p.text);
-}
-
-// 3496 -> '3,400' (round down to the hundred so the '+' stays true)
-function roundDown(n) {
-  return (Math.floor(n / 100) * 100).toLocaleString('en');
-}
-
 // Children may be nested arrays; flatten fully and drop null/false.
 function kids(children) {
   return children.flat(Infinity).filter(c => c != null && c !== false);
-}
-
-function monthLabel(ym) {
-  if (!ym || ym === 'Present') return 'Present';
-  const [y, m] = ym.split('-').map(Number);
-  return new Date(y, m - 1, 1).toLocaleString('en', { month: 'short', year: 'numeric' });
-}
-
-// The profile's featured projects, in order (the profile, hub and journey share one list).
-function showcaseProjects(d) {
-  const by = new Map(d.projects.map(p => [p.repo, p]));
-  return ((d.profile || {}).profileFeatured || []).map(r => by.get(r)).filter(Boolean);
 }
 
 // Side menu state: the desktop rail can collapse; below 1024 px the menu is a drawer.
@@ -81,6 +37,11 @@ function menuReducer(state, action) {
     case 'resizeDesktop': return { ...state, drawerOpen: false };
     default: return state;
   }
+}
+
+// Which panel Esc closes: only the one on top (the drawer opens over the terminal).
+function escTarget({ drawerOpen, termOpen }) {
+  return drawerOpen ? 'drawer' : termOpen ? 'terminal' : null;
 }
 
 // Next element to focus when Tab (or Shift+Tab) is pressed inside an open drawer.
@@ -124,8 +85,7 @@ function countFrame(finalText, t) {
 }
 
 Object.assign(NS, {
-  showcaseProjects, filterProjects, shouldToggleTerminal, skillUsage, inlineParts, monthLabel, roundDown, kids,
-  menuReducer, trapFocus, fileHref, parseCats, matchCard, countFrame, CATEGORY_LABELS,
+  shouldToggleTerminal, skillUsage, kids, menuReducer, trapFocus, fileHref, parseCats, matchCard, countFrame, escTarget,
 });
 
 // ---------- DOM ----------
@@ -171,7 +131,7 @@ function initMenu() {
   if (!menu || !openBtn) return;
   const desktop = window.matchMedia(DESKTOP);
   let state = { collapsed: store.get('menu-collapsed') === '1', drawerOpen: false };
-  const outside = () => $$('main, footer.foot, header.nav .brand, header.nav .nav-actions');
+  const outside = () => $$('main, footer.foot, header.nav .brand, header.nav .nav-actions, #terminal');
   const apply = (focus) => {
     document.body.classList.toggle('menu-collapsed', state.collapsed);
     document.body.classList.toggle('drawer-open', state.drawerOpen);
@@ -195,14 +155,18 @@ function initMenu() {
   scrim.addEventListener('click', () => go('closeDrawer', 'button'));
   document.addEventListener('keydown', (e) => {
     if (!state.drawerOpen) return;
-    if (e.key === 'Escape') { e.preventDefault(); go('closeDrawer', 'button'); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); go('closeDrawer', 'button'); }  // Esc closes only the top panel (escTarget)
     else if (e.key === 'Tab') {
       const items = [openBtn, ...$$('a, button', menu).filter(el => el.offsetParent !== null)];
       const next = trapFocus(items, document.activeElement, e.shiftKey);
       if (next) { e.preventDefault(); next.focus(); }
     }
   });
-  desktop.addEventListener('change', (e) => { if (e.matches && state.drawerOpen) go('resizeDesktop'); });
+  desktop.addEventListener('change', (e) => {
+    if (e.matches && state.drawerOpen) go('resizeDesktop');
+    const a = document.activeElement;
+    if (a && a !== document.body && a.offsetParent === null) ($('[aria-current]', menu) || $('#main')).focus();
+  });
   apply();
 }
 
@@ -224,7 +188,7 @@ function initTerminal(d, root) {
   document.addEventListener('keydown', (e) => {
     const drawer = document.body.classList.contains('drawer-open');
     if (shouldToggleTerminal(e, { dialogOpen: drawer })) { e.preventDefault(); box.hidden ? openTerm() : closeTerm(); }
-    else if (e.key === 'Escape' && !box.hidden) closeTerm();
+    else if (e.key === 'Escape' && escTarget({ drawerOpen: drawer, termOpen: !box.hidden }) === 'terminal') closeTerm();
   });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -270,7 +234,8 @@ function initProjects() {
   const grid = $('#project-grid'), bar = $('#project-filters'), search = $('#project-search');
   if (!grid || !bar) return;
   const cards = $$('.card', grid).map(el => ({ el, cat: el.dataset.cat, search: el.dataset.search || '' }));
-  const known = Object.keys(CATEGORY_LABELS).filter(c => cards.some(x => x.cat === c));
+  const buttons = $$('.filter', bar);
+  const known = buttons.map(b => b.dataset.cat).filter(c => c !== 'all');
   const state = { cats: parseCats(location.search, known), query: '' };
   const count = $('#project-count'), empty = $('#project-empty');
   const draw = () => {
@@ -278,7 +243,7 @@ function initProjects() {
     for (const c of cards) { const ok = matchCard(c, state.cats, state.query); c.el.hidden = !ok; shown += ok ? 1 : 0; }
     count.textContent = shown === cards.length ? `${cards.length} projects` : `${shown} of ${cards.length} projects`;
     empty.hidden = shown > 0;
-    for (const b of $$('.filter', bar)) {
+    for (const b of buttons) {
       const c = b.dataset.cat;
       b.setAttribute('aria-pressed', String(c === 'all' ? !state.cats.length : state.cats.includes(c)));
     }
@@ -291,10 +256,7 @@ function initProjects() {
     else state.cats = state.cats.includes(c) ? state.cats.filter(x => x !== c) : known.filter(x => x === c || state.cats.includes(x));
     draw();
   };
-  bar.replaceChildren(
-    h('button', { class: 'filter', type: 'button', 'data-cat': 'all', onclick: () => toggle('all') }, `All (${cards.length})`),
-    ...known.map(c => h('button', { class: 'filter', type: 'button', 'data-cat': c, onclick: () => toggle(c) },
-      `${CATEGORY_LABELS[c]} (${cards.filter(x => x.cat === c).length})`)));
+  buttons.forEach(b => b.addEventListener('click', () => toggle(b.dataset.cat)));
   if (search) search.addEventListener('input', () => { state.query = search.value; draw(); });
   draw();
 }
