@@ -241,7 +241,7 @@
    "The original pipeline runs entirely on one Windows machine with an 8 GB consumer GPU, with no cloud calls.",
    "Safety gates make sure a weak match is never auto-cleared and a failure on one alert never sinks a batch.",
    "Pivoted from a QLoRA fine-tune that hallucinated audit claims to a grounded RAG + deterministic-scoring design, which scored 48/50 on the constructed evaluation set.",
-   "Four more months of measured iterations (0.27 s/row deterministic gates, 84% leave-one-out agreement, a 6-model bake-off) became the production product [ClearScreen](https://github.com/Ark310/clearscreen)."
+   "Three more months of measured iterations after the RAG pivot (0.27 s/row deterministic gates, 84% leave-one-out agreement, a 6-model bake-off) became [ClearScreen](https://github.com/Ark310/clearscreen), its production-ready version."
   ],
   "metrics": [
    "48/50 on eval set",
@@ -299,7 +299,7 @@
   },
   "hubFeature": {
    "subtitle": "fine-tune → RAG → fact-checked AI review, measured at every step",
-   "body": "An offline assistant that adjudicates sanctions-screening alerts and recommends **FLAG / REVIEW / CLEAR** with deterministic evidence, cited analyst precedents and a confidence score. The analyst always decides. It began as a **QLoRA fine-tuning prototype** (Qwen 2.5 3B/7B → GGUF → Ollama); after evaluation it was **re-architected as RAG** over past decisions, with OFAC-style Jaro-Winkler name scoring done in code. Then came four months of measured iterations: deterministic gates (0.27 s/row with no LLM errors), reuse of the team's past decisions (84% leave-one-out agreement), a 6-model bake-off and a whitelist-driven AI review. That work became **[ClearScreen](https://github.com/Ark310/clearscreen)**, its production-ready version. The [journey](https://github.com/Ark310/blns-sanctions-screening-rag/blob/main/docs/JOURNEY.md) is documented step by step.",
+   "body": "An offline assistant that adjudicates sanctions-screening alerts and recommends **FLAG / REVIEW / CLEAR** with deterministic evidence, cited analyst precedents and a confidence score. The analyst always decides. It began as a **QLoRA fine-tuning prototype** (Qwen 2.5 3B/7B → GGUF → Ollama); after evaluation it was **re-architected as RAG** over past decisions, with OFAC-style Jaro-Winkler name scoring done in code. Then came three months of measured iterations: deterministic gates (0.27 s/row with no LLM errors), reuse of the team's past decisions (84% leave-one-out agreement), a 6-model bake-off and a whitelist-driven AI review. That work became **[ClearScreen](https://github.com/Ark310/clearscreen)**, its production-ready version. The [journey](https://github.com/Ark310/blns-sanctions-screening-rag/blob/main/docs/JOURNEY.md) is documented step by step.",
    "highlight": "Each design decision in the product is backed by a measured experiment here.",
    "stack": [
     "Python",
