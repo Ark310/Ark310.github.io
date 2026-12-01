@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 (2026-12-01)
+
+Now served from its own home.
+
+- The site lives at https://portfolio.khatris.ca; https://ark310.github.io stays as a mirror.
+- Canonical links, the sitemap, robots.txt and security.txt point at the new address, so search engines index one copy.
+
 ## 2.1.0 (2026-11-27)
 
 Ready to be self-hosted.
