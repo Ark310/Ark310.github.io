@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ark310.github.io/sitemap.xml
+Sitemap: https://portfolio.khatris.ca/sitemap.xml

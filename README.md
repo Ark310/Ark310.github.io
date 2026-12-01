@@ -9,7 +9,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?logo=anthropic&logoColor=white)
 
-**Live:** https://ark310.github.io · **Hub:** [Ark310/portfolio](https://github.com/Ark310/portfolio) · **Experience:** [Ark310/experience](https://github.com/Ark310/experience)
+**Live:** https://portfolio.khatris.ca (mirror: https://ark310.github.io) · **Hub:** [Ark310/portfolio](https://github.com/Ark310/portfolio) · **Experience:** [Ark310/experience](https://github.com/Ark310/experience)
 
 ![Site preview](docs/preview.png)
 

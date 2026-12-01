@@ -3718,7 +3718,7 @@ window.SHOWCASE = {
   "email": "abdulraqeebkhatri310@gmail.com",
   "linkedin": "https://www.linkedin.com/in/abdulraqeebkhatri",
   "github": "https://github.com/Ark310",
-  "site": "https://ark310.github.io",
+  "site": "https://portfolio.khatris.ca",
   "stats": {
    "repos": 40,
    "commits": 1332,
